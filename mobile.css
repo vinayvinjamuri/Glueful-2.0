@@ -141,3 +141,11 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 #workshop>.section-head,#workshop>.parts,#workshop>.selected,#workshop>.wide{display:none!important}
 #workshop #fallback{color:#fff}
 #repair-options .back{margin-bottom:18px}
+
+/* Manufacturer-first landing: search then brand grid, no garage/hero */
+#mobile-home{display:block!important;padding:0 16px 24px!important}
+#mobile-home .m-hero{display:none!important}
+#mobile-home .m-select-section{padding:18px 0 0!important}
+#mobile-home .m-section-heading,#mobile-home .m-section-note{display:none!important}
+#mobile-home .m-brand-search{margin:0 0 14px!important}
+#mobile-home .m-brand-grid{margin-top:0!important}
