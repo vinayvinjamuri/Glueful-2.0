@@ -242,3 +242,6 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 #vehicles .model-card-copy small{font-size:8px!important;line-height:1.2!important;color:#918a80!important}
 #vehicles .model-card-index,#vehicles .model-card-arrow{display:none!important}
 #vehicles .model-empty{grid-column:1/-1}
+
+/* Real model photos replace the old decorative silhouette layer. */
+#vehicles .model-card::before{display:none!important;content:none!important}
