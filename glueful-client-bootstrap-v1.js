@@ -118,6 +118,12 @@
 
   async function start() {
     installApplicationsDesktopLayout();
+    // These modules may use the shared Supabase client. Wait for its async
+    // SDK bootstrap, but never block the HTML shell or first paint.
+    if (window.gluefulSupabaseReady) {
+      try { await window.gluefulSupabaseReady; }
+      catch (error) { console.warn('[Glueful] Supabase SDK unavailable during module startup:', error); }
+    }
     // Load app-critical modules first. Service-worker registration/update is
     // background maintenance and must never hold up the first dashboard render.
     for (const url of CORE) {
