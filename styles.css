@@ -2,3 +2,7 @@
 /* Bajaj model-family labels inside the model catalogue grid. */
 #vehicles .model-family-heading{grid-column:1/-1;margin:22px 0 2px;padding:0 2px 8px;border-bottom:1px solid var(--line);font-size:12px;line-height:1.3;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:#927653}
 #vehicles .model-family-heading:first-child{margin-top:4px}
+
+
+/* Full motorcycle model landing view */
+#vehicle-viewer .full-bike-card{margin:24px 0 18px;border:1px solid var(--line);border-radius:18px;background:var(--panel);overflow:hidden;min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center}#vehicle-viewer #vehicle-3d-viewer{width:100%;height:min(58vh,520px);min-height:280px}#vehicle-viewer #vehicle-3d-viewer canvas{display:block;width:100%;height:100%}#vehicle-viewer #vehicle-photo{display:block;width:100%;max-height:420px;object-fit:contain;padding:16px;background:#f5f3ec}#vehicle-viewer #vehicle-photo[hidden],#vehicle-viewer #vehicle-3d-viewer[hidden]{display:none}#vehicle-viewer #vehicle-asset-status{display:block;padding:12px;text-align:center;font-size:9px;letter-spacing:.1em;color:var(--muted)}
