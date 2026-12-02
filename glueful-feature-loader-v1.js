@@ -19,7 +19,7 @@ const GROUPS={
 const DEVICE_GROUPS={
  mobile:{
   min:0,max:767,
-  files:['./glueful-jobs-mobile-card-polish-v1.js','./glueful-jobs-mobile-ux-v15.js']
+  files:['./glueful-jobs-mobile-card-polish-v1.js']
  },
  tablet:{
   min:768,max:1279,
