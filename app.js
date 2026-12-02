@@ -338,7 +338,7 @@ function renderN250AbsExplorer(){
  if(!host||!list)return;
  const part=n250AbsParts.find(x=>x.n===n250SelectedPart)||n250AbsParts[0];
  const diagram=host.querySelectorAll("[data-abs-part]");
- diagram.forEach(el=>{const active=Number(el.dataset.absPart)===n250SelectedPart;el.classList.toggle("selected",active);el.setAttribute("aria-pressed",String(active));});
+ diagram.forEach(el=>{const active=Number(el.dataset.absPart)===n250SelectedPart;el.classList.toggle("selected",active);el.setAttribute("aria-pressed",String(active));el.onclick=()=>{n250SelectedPart=Number(el.dataset.absPart);renderN250AbsExplorer();};el.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();el.click();}};});
  list.innerHTML=n250AbsParts.map(x=>'<button class="n250-part-row '+(x.n===n250SelectedPart?'active':'')+'" data-n250-part="'+x.n+'"><span class="n250-part-no">'+x.n+'</span><span><b>'+x.name+'</b><small>'+x.part+'</small></span><em>×'+x.qty+'</em></button>').join("");
  list.querySelectorAll("[data-n250-part]").forEach(b=>b.onclick=()=>{n250SelectedPart=Number(b.dataset.n250Part);renderN250AbsExplorer();});
  $("n250-part-detail").innerHTML='<small>SELECTED CATALOGUE ITEM · FIG. '+part.n+'</small><h3>'+part.name+'</h3><b class="n250-oem">'+part.part+'</b><p>'+part.note+'</p><p class="n250-detail-meta">N250 quantity: '+part.qty+' · Plate 37 · Printed page 84</p>';
