@@ -842,6 +842,10 @@
     installStyle();
     setGreeting();
     arrangeHeaderActions();
+    if (window.matchMedia && window.matchMedia("(max-width:700px)").matches) {
+      const subtitle = document.querySelector("#view-dashboard .view-subtitle");
+      if (subtitle) subtitle.style.setProperty("display", "none", "important");
+    }
   }
 
   function start() {
