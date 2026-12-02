@@ -1,11 +1,11 @@
 const GLUEFUL_AUTO_CAPTURE_URL =
-    "https://xztbhheexianejsvwpva.supabase.co/functions/v1/auto-capture";
+    "https://egwhslmxlvinjtgnybij.supabase.co/functions/v1/auto-capture";
 
 const GLUEFUL_DEVICE_LINK_URL =
-    "https://xztbhheexianejsvwpva.supabase.co/functions/v1/dynamic-handler";
+    "https://egwhslmxlvinjtgnybij.supabase.co/functions/v1/dynamic-handler";
 
 const SUPABASE_PUBLISHABLE_KEY =
-    "sb_publishable_91SKh77UlMjhwIcTimKyAg_Nbb_uVIN";
+    "sb_publishable_sT0cKclGWoyOu1-N5mfvrw_NO9o2PA1";
 
 const PENDING_APPLICATIONS_KEY =
     "pendingGluefulApplications";
