@@ -344,6 +344,74 @@ function renderN250AbsExplorer(){
  $("n250-part-detail").innerHTML='<small>SELECTED CATALOGUE ITEM · FIG. '+part.n+'</small><h3>'+part.name+'</h3><b class="n250-oem">'+part.part+'</b><p>'+part.note+'</p><p class="n250-detail-meta">N250 quantity: '+part.qty+' · Plate 37 · Printed page 84</p>';
 }
 let vehicleViewerInstance=null;
+let n250SceneApi=null;
+async function buildN250Reconstruction(){
+ const host=$("vehicle-3d-viewer");
+ const T=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
+ const {OrbitControls}=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js");
+ host.hidden=false;host.innerHTML="";
+ const scene=new T.Scene();scene.background=new T.Color(0xe9e5dc);
+ const camera=new T.PerspectiveCamera(38,host.clientWidth/Math.max(host.clientHeight,1),.01,100);
+ camera.position.set(2.6,1.7,3.2);
+ const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(host.clientWidth,host.clientHeight);
+ renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.append(renderer.domElement);
+ const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,.68,0);controls.minDistance=1.2;controls.maxDistance=7;
+ scene.add(new T.HemisphereLight(0xffffff,0x77716a,2.1));
+ const key=new T.DirectionalLight(0xffffff,3.2);key.position.set(3,5,4);scene.add(key);
+ const fill=new T.DirectionalLight(0xffffff,1.7);fill.position.set(-4,2,-3);scene.add(fill);
+ const root=new T.Group();scene.add(root);
+ const mat=(color,metalness=0,roughness=.55)=>new T.MeshStandardMaterial({color,metalness,roughness});
+ const M={rubber:mat(0x17191b,0,.92),black:mat(0x25292c,.18,.5),frame:mat(0x3a4146,.72,.36),alloy:mat(0xaeb6b9,.82,.28),disc:mat(0xb9c0c2,.88,.28),gold:mat(0xb58a45,.72,.3),red:mat(0x9c3028,.25,.38),tank:mat(0x9c332a,.24,.3),seat:mat(0x17191c,0,.84),glass:mat(0x202a30,.15,.22),lamp:mat(0xf2e8c9,.1,.18),dark:mat(0x111719,.3,.55)};
+ const groups={wheels:new T.Group(),front:new T.Group(),body:new T.Group(),engine:new T.Group(),rear:new T.Group()};
+ Object.values(groups).forEach(g=>root.add(g));
+ const meshes=[];
+ function mesh(g,m,p,group,id){const o=new T.Mesh(g,m);o.position.set(...p);o.userData.part=id;groups[group].add(o);meshes.push(o);return o;}
+ function tube(a,b,r,m,group,id){const A=new T.Vector3(...a),B=new T.Vector3(...b),d=new T.Vector3().subVectors(B,A);const o=mesh(new T.CylinderGeometry(r,r,d.length(),12),m,A.clone().add(B).multiplyScalar(.5).toArray(),group,id);o.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize());return o;}
+ function box(w,h,d,m,p,group,id){return mesh(new T.BoxGeometry(w,h,d),m,p,group,id);}
+ function ell(x,y,z,sx,sy,sz,m,group,id){const o=mesh(new T.SphereGeometry(1,28,18),m,[x,y,z],group,id);o.scale.set(sx,sy,sz);return o;}
+ function wheel(x,id){const z=0;mesh(new T.TorusGeometry(.302,.052,16,56),M.rubber,[x,.31,z],"wheels",id).rotation.y=Math.PI/2;mesh(new T.CylinderGeometry(.225,.225,.09,40),M.alloy,[x,.31,z],"wheels",id).rotation.x=Math.PI/2;mesh(new T.TorusGeometry(.205,.009,8,48),M.disc,[x,.31,.052],"wheels",id).rotation.y=Math.PI/2;mesh(new T.CylinderGeometry(.052,.052,.13,24),M.alloy,[x,.31,0],"wheels",id).rotation.x=Math.PI/2;
+  for(let i=0;i<10;i++){const a=i*Math.PI/5;const y=.31+Math.cos(a)*.19,z2=Math.sin(a)*.19;tube([x,.31,0],[x,y,z2],.006,M.alloy,"wheels",id);}
+ }
+ wheel(-.675,"rear-wheel");wheel(.675,"front-wheel");
+ // Twin disc brakes, hubs and sprocket details.
+ for(const x of [-.675,.675]){mesh(new T.TorusGeometry(.16,.012,8,48),M.disc,[x,.31,.061],"wheels",x>0?"front-disc":"rear-disc").rotation.y=Math.PI/2;}
+ // Rear swingarm, chain, sprocket and shock.
+ tube([-.68,.34,-.12],[-.08,.62,-.12],.045,M.frame,"rear","swingarm");tube([-.68,.34,.12],[-.08,.62,.12],.045,M.frame,"rear","swingarm");
+ tube([-.18,.56,-.12],[-.43,.93,-.12],.025,M.gold,"rear","rear-shock");tube([-.18,.56,.12],[-.43,.93,.12],.025,M.gold,"rear","rear-shock");
+ // Main trellis/perimeter frame and subframe.
+ [[[-.1,.56,-.15],[.23,.83,-.15]],[[-.1,.56,.15],[.23,.83,.15]],[[-.1,.56,-.15],[.26,.46,-.15]],[[-.1,.56,.15],[.26,.46,.15]],[[.26,.46,-.15],[.23,.83,-.15]],[[.26,.46,.15],[.23,.83,.15]],[[-.12,.78,-.13],[-.46,1.02,-.13]],[[-.12,.78,.13],[-.46,1.02,.13]]].forEach(v=>tube(v[0],v[1],.022,M.frame,"body","chassis"));
+ // Engine block, cylinder head, covers and exhaust.
+ ell(.08,.56,0,.28,.28,.23,M.frame,"engine","engine-block");ell(.13,.81,0,.22,.12,.20,M.alloy,"engine","cylinder-head");ell(.07,.39,.205,.18,.15,.035,M.alloy,"engine","clutch-cover");ell(.07,.39,-.205,.16,.14,.035,M.alloy,"engine","magneto-cover");
+ box(.27,.12,.32,M.dark,[.08,.28,0],"engine","oil-sump");
+ tube([.2,.67,.18],[.42,.56,.18],.045,M.alloy,"engine","exhaust-header");tube([.42,.56,.18],[.55,.38,.18],.04,M.alloy,"engine","exhaust-header");ell(-.25,.42,.2,.35,.09,.11,M.black,"engine","silencer");
+ // Fuel tank, side shrouds, seat and tail.
+ ell(.12,1.03,0,.39,.19,.245,M.tank,"body","fuel-tank");ell(.38,.99,0,.18,.12,.21,M.tank,"body","tank-shroud");
+ ell(-.31,1.04,0,.33,.105,.22,M.seat,"body","seat");ell(-.61,.99,0,.22,.09,.17,M.red,"body","tail-cowl");
+ // Front forks, triple clamp, handlebars and front cowl.
+ tube([.68,.32,-.13],[.43,1.08,-.13],.035,M.gold,"front","front-fork");tube([.68,.32,.13],[.43,1.08,.13],.035,M.gold,"front","front-fork");
+ tube([.4,1.09,-.25],[.4,1.09,.25],.03,M.frame,"front","handlebar");tube([.4,1.09,.0],[.48,1.27,0],.035,M.frame,"front","headlight-stay");
+ ell(.49,1.22,0,.16,.16,.19,M.black,"front","headlamp-cowl");ell(.56,1.22,.015,.115,.105,.17,M.lamp,"front","headlamp");
+ ell(.62,1.08,0,.16,.06,.16,M.glass,"front","instrument-cluster");
+ // Mudguards, mirrors, indicators, footrests.
+ ell(.68,.63,0,.34,.045,.17,M.black,"front","front-mudguard");
+ ell(-.68,.59,0,.31,.04,.16,M.black,"rear","rear-mudguard");
+ tube([.36,1.1,-.23],[.28,1.34,-.32],.012,M.frame,"front","mirror");tube([.36,1.1,.23],[.28,1.34,.32],.012,M.frame,"front","mirror");
+ ell(.25,.91,.22,.055,.035,.04,M.lamp,"front","indicator");ell(.25,.91,-.22,.055,.035,.04,M.lamp,"front","indicator");
+ tube([-.02,.42,-.27],[-.02,.42,-.43],.018,M.frame,"rear","footpeg");tube([-.02,.42,.27],[-.02,.42,.43],.018,M.frame,"rear","footpeg");
+ // Ground reference only; no scenery.
+ const floor=new T.Mesh(new T.CircleGeometry(1.65,64),new T.MeshStandardMaterial({color:0xd7d2c9,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.025;scene.add(floor);
+ let selected="fuel-tank";
+ function selectPart(id){selected=id;meshes.forEach(o=>{const active=o.userData.part===id;o.material.emissive=active?new T.Color(0x3b2412):new T.Color(0x000000);o.material.emissiveIntensity=active?.42:0;});const label=$("n250-model-selection");if(label)label.textContent="Selected: "+id.replace(/-/g," ").toUpperCase();}
+ const ray=new T.Raycaster(),pointer=new T.Vector2();
+ function onPick(e){const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(meshes,false)[0];if(hit)selectPart(hit.object.userData.part);}
+ renderer.domElement.addEventListener("pointerup",onPick);
+ let frame;const animate=()=>{frame=requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);};animate();
+ const resize=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});resize.observe(host);
+ selectPart(selected);
+ n250SceneApi={select:selectPart,reset(){camera.position.set(2.6,1.7,3.2);controls.target.set(0,.68,0);controls.update();},dispose(){cancelAnimationFrame(frame);resize.disconnect();renderer.domElement.removeEventListener("pointerup",onPick);renderer.dispose();controls.dispose();}};
+ return n250SceneApi;
+}
 async function initVehicleViewer(){
  const isN250=state.brand==="Bajaj"&&/Pulsar N250/i.test(state.vehicle);
  const host=$("vehicle-3d-viewer"),photo=$("vehicle-photo"),status=$("vehicle-asset-status");
@@ -356,7 +424,12 @@ async function initVehicleViewer(){
  if(vehicleViewerInstance){vehicleViewerInstance.dispose();vehicleViewerInstance=null;}
  const explorer=$("n250-cad-explorer");
  if(explorer)explorer.hidden=!isN250;
- if(isN250){n250SelectedPart=1;renderN250AbsExplorer();status.textContent="2D INTERACTIVE ASSEMBLY · CATALOGUE-REFERENCED · NOT 3D CAD";return;}
+ if(isN250){
+  photo.hidden=true;status.textContent="BUILDING N250 VISUAL RECONSTRUCTION…";
+  try{n250SceneApi=await buildN250Reconstruction();renderN250AbsExplorer();status.textContent="INTERACTIVE 3D VISUAL RECONSTRUCTION · NOT OEM CAD · NOT TO SCALE";}
+  catch(error){console.error("N250 reconstruction viewer failed",error);host.hidden=true;status.textContent="3D VIEWER UNAVAILABLE · INTERACTIVE PARTS CATALOGUE BELOW";}
+  return;
+ }
  const slug=state.vehicle.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const assetUrl="./models/"+slug+"/vehicle.glb";
  try{
