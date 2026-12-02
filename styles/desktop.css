@@ -1,0 +1,11 @@
+/* Glueful laptop/desktop layout — edit large-screen-only rules here. */
+@media (min-width:1280px){
+  :root{--glueful-device-sidebar-width:260px;--glueful-device-page-gutter:clamp(20px,2.2vw,34px)}
+  html,body{max-width:100%;overflow-x:hidden!important}
+  #view-dashboard,#view-applications,#view-interviews,#view-profile,#view-saved-jobs,#view-settings,#view-jobs,#view-resume,#view-resumes,#view-gmail{
+    box-sizing:border-box!important;min-width:0!important;max-width:none!important;
+  }
+  #view-dashboard .view-header,#view-applications .view-header,#view-interviews .view-header,#view-jobs .view-header{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:24px;
+  }
+}
