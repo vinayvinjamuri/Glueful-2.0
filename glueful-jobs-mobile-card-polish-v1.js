@@ -15,6 +15,7 @@
     const s=document.createElement('style');
     s.id=STYLE_ID;
     s.textContent=`
+      @media(max-width:767px){
       #glueful-jobs-v15 .g15-card{min-height:0!important;height:214px!important;padding:13px!important;display:flex!important;flex-direction:column!important;overflow:hidden!important}
       #glueful-jobs-v15 .g15-card-head{align-items:flex-start!important;min-height:0!important;flex:1 1 auto!important;overflow:hidden!important}
       #glueful-jobs-v15 .g15-logo{width:50px!important;height:50px!important;flex:0 0 50px!important;border-radius:13px!important;border:1px solid rgba(255,255,255,.10)!important;background:linear-gradient(145deg,#f7f8fc,#e9edf5)!important;color:#5140b5!important;box-shadow:0 3px 12px rgba(0,0,0,.16)!important;padding:4px!important}
@@ -31,6 +32,7 @@
       @media(max-width:600px){
         #glueful-jobs-v15 .g15-rail{gap:10px!important;padding-bottom:8px!important}
         #glueful-jobs-v15 .g15-card{flex:0 0 calc(100vw - 44px)!important;width:calc(100vw - 44px)!important}
+      }
       }
     `;
     document.head.appendChild(s);
