@@ -250,10 +250,14 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 #vehicles .vehicle-option::before{display:none!important;content:none!important;background:none!important}
 
 /* Increase the visible motorcycle artwork by 35% without enlarging the grid tiles. */
-#vehicles .model-card-visual img{transform:scale(1.755);transform-origin:center}
+#vehicles .model-card-visual img{transform:none;transform-origin:center}
 
 /* Give the first Bajaj tile the same perceived bike size as adjacent models. */
-#vehicles .model-card[data-model="Pulsar NS200"] .model-card-visual img{transform:scale(1.95)}
+#vehicles .model-card[data-model="Pulsar NS200"] .model-card-visual img{transform:none}
 
 /* Prevent the shared .selected utility margin from offsetting the selected model tile. */
 #vehicles .model-card.selected{margin:0!important;align-self:stretch;height:100%}
+
+/* Product cutout assets have transparent backgrounds; show the whole motorcycle without cropping. */
+#vehicles .model-card-visual{background:transparent!important}
+#vehicles .model-card-visual img{object-fit:contain!important;object-position:center!important;transform:none!important}
