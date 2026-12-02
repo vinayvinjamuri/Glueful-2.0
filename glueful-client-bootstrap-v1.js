@@ -1,7 +1,7 @@
 /* Glueful Client Bootstrap — Current Build 2026-12-02 */
 (function () {
   'use strict';
-  const BUILD_ID = '20261202-dashboard-critical-path-03';
+  const BUILD_ID = '20261202-mobile-css-single-load-04';
   if (window.__GLUEFUL_CLIENT_BOOTSTRAP_BUILD__ === BUILD_ID) return;
   window.__GLUEFUL_CLIENT_BOOTSTRAP_BUILD__ = BUILD_ID;
   window.__GLUEFUL_BUILD_ID__ = BUILD_ID;
@@ -22,7 +22,7 @@
   // to phones and leaves tablet/desktop styling untouched.
   (function primeMobileStylesheet() {
     const width = window.innerWidth || document.documentElement.clientWidth || 0;
-    if (width > 767 || document.getElementById('glueful-current-mobile-css')) return;
+    if (width > 767 || document.getElementById('glueful-current-mobile.css')) return;
     const link = document.createElement('link');
     link.id = 'glueful-current-mobile-css';
     link.rel = 'stylesheet';
