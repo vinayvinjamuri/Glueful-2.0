@@ -14,3 +14,5 @@
 
 /* N250 reconstructed interactive 3D model controls */
 #vehicle-viewer #vehicle-3d-viewer{background:#e9e5dc;touch-action:pan-y}.n250-model-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-size:10px;color:var(--muted);letter-spacing:.07em}.n250-model-tools button{border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);padding:9px 13px;font-size:10px}.n250-model-note{font-size:10px;line-height:1.55;color:var(--muted);margin:0 0 18px}
+
+.n250-assembly-nav{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}.n250-assembly-nav button{flex:0 0 auto;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);padding:9px 13px;font-size:10px}.n250-assembly-nav button.active{background:#273d4b;color:#fff;border-color:#a27b4e}.n250-assembly-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 0 12px}.n250-model-tools{flex-wrap:wrap}
