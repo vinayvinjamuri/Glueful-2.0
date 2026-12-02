@@ -102,3 +102,14 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 .m-brand-meta{font-size:7px;color:#9b958c;letter-spacing:.8px;text-transform:uppercase}
 .m-brand{min-height:103px}
 .m-brand-search input{color:#292d2f;background:#fffdfa}
+
+/* Brandfetch manufacturer logos */
+.m-brand-search{height:43px;display:flex;align-items:center;gap:9px;padding:0 12px;margin:0 0 13px;border:1px solid #ddd5c9;background:#fffdfa;color:#927b5d}
+.m-brand-search span{font-size:20px;line-height:1}
+.m-brand-search input{width:100%;border:0;outline:0;background:transparent;color:#292d2f;font:inherit;font-size:11px}
+.m-brand-search input::placeholder{color:#a49b8f}
+.m-brand{min-width:0}
+.m-brand-logo{width:43px;height:39px;display:grid;place-items:center}
+.m-brand-logo img{max-width:43px;max-height:36px;width:auto;height:auto;object-fit:contain}
+.m-brand-fallback{width:32px;height:32px;border:1px solid #c9c0b3;border-radius:50%;place-items:center;font-family:Georgia,serif;font-size:13px;color:#8c704f}
+.m-brand-meta{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
