@@ -26,13 +26,6 @@
 
           if(localVersion!==remoteVersion){
             try{localStorage.setItem(KEY,remoteVersion);}catch(e){}
-            /* The guard only reloads the document during actual startup.
-             * In-app navigation never calls this function again. */
-            if(document.readyState==='complete'){
-              window.location.reload();
-            }else{
-              window.addEventListener('load',function(){window.location.reload();},{once:true});
-            }
           }
         })
         .catch(function(){ /* Freshness is best-effort; never block startup. */ });
