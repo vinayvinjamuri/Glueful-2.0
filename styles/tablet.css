@@ -1,0 +1,13 @@
+/* Glueful tablet layout — edit tablet-only rules here. */
+@media (min-width:768px) and (max-width:1279px){
+  html,body{max-width:100%;overflow-x:hidden!important}
+  #view-dashboard,#view-applications,#view-interviews,#view-jobs,#view-resumes,#view-gmail{
+    box-sizing:border-box!important;min-width:0!important;max-width:100%!important;overflow-x:hidden!important;
+  }
+  #view-dashboard .view-header,#view-applications .view-header,#view-interviews .view-header,#view-jobs .view-header{
+    display:flex;align-items:flex-start;justify-content:space-between;gap:16px;min-width:0;
+  }
+  #view-dashboard .view-header>*,#view-applications .view-header>*{min-width:0}
+  #view-dashboard .stat-grid,#view-dashboard .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #view-applications{height:auto!important;min-height:100vh!important;overflow-y:auto!important}
+}
