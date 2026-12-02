@@ -111,6 +111,141 @@ const modelImageCatalogue={
  "CT 110X":"https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-140718-ct-110x-green-01",
  "Freedom 125 NG04":"https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-154558-freedom-disc-led-grey-01"
 };
+const modelImageBounds={
+  "Pulsar N125":[
+  0.0899,
+  0.0724,
+  0.8462,
+  0.8397
+ ],
+  "Pulsar N160":[
+  0.1694,
+  0.0544,
+  0.7612,
+  0.9722
+ ],
+  "Pulsar N250":[
+  0.1706,
+  0.0633,
+  0.7875,
+  0.9756
+ ],
+  "Pulsar NS125":[
+  0.16,
+  0.0778,
+  0.7456,
+  0.9544
+ ],
+  "Pulsar NS160":[
+  0.1275,
+  0.05,
+  0.7538,
+  0.9411
+ ],
+  "Pulsar NS200":[
+  0.1856,
+  0.06,
+  0.76,
+  0.9556
+ ],
+  "Pulsar NS400Z":[
+  0.2225,
+  0.0633,
+  0.7394,
+  0.9522
+ ],
+  "Pulsar RS200":[
+  0.2344,
+  0.0644,
+  0.7406,
+  0.9467
+ ],
+  "Pulsar 125":[
+  0.2313,
+  0.0611,
+  0.7562,
+  0.9522
+ ],
+  "Pulsar 150":[
+  0.2213,
+  0.06,
+  0.7462,
+  0.9544
+ ],
+  "Pulsar 220F":[
+  0.1694,
+  0.0611,
+  0.7956,
+  0.9711
+ ],
+  "Dominar 250":[
+  0.1363,
+  0.06,
+  0.7844,
+  0.9644
+ ],
+  "Dominar 400":[
+  0.145,
+  0.0778,
+  0.775,
+  0.9556
+ ],
+  "Avenger 220 Cruise":[
+  0.2206,
+  0.0556,
+  0.7725,
+  0.9456
+ ],
+  "Avenger 220 Street":[
+  0.1931,
+  0.0744,
+  0.7781,
+  0.9556
+ ],
+  "Platina 100":[
+  0.1812,
+  0.0789,
+  0.7944,
+  0.9589
+ ],
+  "Platina 110 Drum":[
+  0.1656,
+  0.0778,
+  0.7669,
+  0.9367
+ ],
+  "CT 110X":[
+  0.2269,
+  0.0633,
+  0.76,
+  0.9567
+ ],
+  "Freedom 125 NG04":[
+  0.2387,
+  0.0911,
+  0.7325,
+  0.9556
+ ]
+};
+function fitModelPhoto(img){
+ const model=img.closest("[data-model]")?.dataset.model;
+ const box=modelImageBounds[model];
+ if(!box)return;
+ const frame=img.parentElement;
+ const apply=()=>{
+  const w=frame.clientWidth,h=frame.clientHeight;
+  if(!w||!h||!img.naturalWidth||!img.naturalHeight)return;
+  const [x0,y0,x1,y1]=box;
+  const visibleW=x1-x0,visibleH=y1-y0;
+  const aspect=img.naturalWidth/img.naturalHeight;
+  const scale=Math.min(.86/visibleH,.92*(w/h)/(aspect*visibleW));
+  img.style.setProperty("--bike-fit-scale",scale.toFixed(4));
+  img.style.setProperty("--bike-x-offset",((.5-(x0+x1)/2)*100).toFixed(2)+"%");
+  img.style.setProperty("--bike-y-offset",((.5-(y0+y1)/2)*100).toFixed(2)+"%");
+ };
+ if(img.complete)apply();else img.addEventListener("load",apply,{once:true});
+ if("ResizeObserver" in window){const observer=new ResizeObserver(apply);observer.observe(frame);}
+}
 const modelFamilies={
  "Pulsar N Series":["Pulsar N125","Pulsar N160","Pulsar N250"],
  "Pulsar NS Series":["Pulsar NS125","Pulsar NS160","Pulsar NS200","Pulsar NS400Z"],
@@ -152,6 +287,7 @@ function chooseVehicle(){
    return '<button class="vehicle-option model-card" type="button" data-model="'+safe.replace(/"/g,"&quot;")+'">'+visual+'<span class="model-card-copy"><b>'+safe+'</b><small>'+brand.name+'</small></span></button>';
   }).join(""):'<div class="model-empty"><b>Model catalogue not available yet</b><p>We have not added verified model entries for '+brand.name+'. Choose another manufacturer for now.</p></div>';
  }
+ host.querySelectorAll(".model-card-visual img").forEach(fitModelPhoto);
  host.querySelectorAll("[data-model]").forEach(button=>button.addEventListener("click",()=>{
   state.vehicle=brand.name+" "+button.dataset.model;
   state.brand=brand.name;
