@@ -9,7 +9,7 @@
 
   /* One deployment id for the entire browser session. Change this on every
    * source deployment so the browser can never reuse an older Glueful asset. */
-  var BUILD_ID='20261202-device-layout-1-mobile-dashboard-fix1';
+  var BUILD_ID='20261202-mobile-view-visibility-layout-fix1';
   window.__GLUEFUL_BUILD_ID__=BUILD_ID;
 
   (function installStartupRuntimeGuard(){
@@ -131,9 +131,10 @@
     try{
       if('serviceWorker' in navigator){try{await navigator.serviceWorker.register(fresh('./sw.js'),{updateViaCache:'none'});}catch(error){console.warn('[Glueful] Service Worker unavailable:',error);}}
       try{await load('./glueful-desktop-tablet-sidebar-persist-v2.js?v=7');}catch(error){console.warn('[Glueful] Persistent sidebar layer unavailable:',error);}
-      try{await load('./glueful-feature-loader-v1.js?v=187');}catch(error){console.warn('[Glueful] Feature loader unavailable:',error);}
-      try{await load('./glueful-single-view-authority-v1.js?v=2');}catch(error){console.warn('[Glueful] Single-view authority unavailable:',error);}
+      try{await load('./glueful-feature-loader-v1.js?v=188');}catch(error){console.warn('[Glueful] Feature loader unavailable:',error);}
+      try{await load('./glueful-single-view-authority-v1.js?v=3');}catch(error){console.warn('[Glueful] Single-view authority unavailable:',error);}
       try{await load('./glueful-flexible-layout-v1.js?v=1');}catch(error){console.warn('[Glueful] Flexible layout unavailable:',error);}
+      try{await load('./glueful-authoritative-view-layout-v1.js?v=1');}catch(error){console.warn('[Glueful] Authoritative view layout unavailable:',error);}
     }catch(error){console.warn('[Glueful] Client bootstrap failed:',error);}
   }
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){void boot();},{once:true});else void boot();

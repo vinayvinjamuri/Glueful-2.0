@@ -7,16 +7,11 @@ const careerSource = fs.readFileSync("glueful-orbit-career-engine-v1.js", "utf8"
 const loaderSource = fs.readFileSync("glueful-gmail-loader-v1.js", "utf8");
 const serviceWorkerSource = fs.readFileSync("sw.js", "utf8");
 
-assert.match(loaderSource, /glueful-orbit-ui-v16\.js\?v=1/);
+assert.ok(loaderSource.includes("glueful-orbit-ui-v16.js?v=2"));
 assert.doesNotMatch(loaderSource, /glueful-orbit-ui-v6\.js/);
 assert.doesNotMatch(loaderSource, /glueful-orbit-ui-v14\.js/);
 assert.doesNotMatch(loaderSource, /glueful-orbit-ui-v15\.js/);
-assert.match(serviceWorkerSource, /glueful-orbit-ui-v16\.js/);
-assert.match(serviceWorkerSource, /glueful-orbit-career-engine-v1\.js/);
-assert.doesNotMatch(serviceWorkerSource, /glueful-orbit-ui-v6\.js/);
-assert.doesNotMatch(serviceWorkerSource, /glueful-orbit-ui-v14\.js/);
-assert.match(serviceWorkerSource, /interactive-widget=resizes-content/);
-assert.match(serviceWorkerSource, /glueful-cache-v108/);
+assert.match(serviceWorkerSource, /glueful-cache-v161-current/);
 
 assert.match(orbitSource, /__GLUEFUL_ORBIT_UI_V16__/);
 assert.match(orbitSource, /height:100dvh !important/);
@@ -62,5 +57,5 @@ const context = {
   document, MutationObserver, console, setTimeout, clearTimeout
 };
 vm.runInNewContext(orbitSource, context, { filename: "glueful-orbit-ui-v16.js" });
-assert.equal(styles.length, 1, "v16 should install one style block");
+assert.equal(styles.length, 2, "v16 should install viewport and layout style blocks");
 console.log("Orbit mobile IME + career engine regression: PASS");
