@@ -266,3 +266,7 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 /* Model photos enlarged by 60%; keep the full transparent motorcycle visible. */
 #vehicles .model-card-visual{height:131px!important;overflow:hidden!important}
 #vehicles .model-card-visual img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important}
+
+/* Normalize the visible motorcycle silhouette, not the transparent source canvas. */
+#vehicles .model-card-visual{position:relative!important;overflow:hidden!important}
+#vehicles .model-card-visual img{position:absolute!important;left:50%!important;top:50%!important;width:auto!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;object-position:center!important;transform:translate(calc(-50% + var(--bike-x-offset,0%)),calc(-50% + var(--bike-y-offset,0%))) scale(var(--bike-fit-scale,1))!important;transform-origin:center!important}
