@@ -5400,11 +5400,6 @@
   ====================================================== -->
   <!-- Startup splash removed: show auth/dashboard immediately. -->
 
-  <script>function hideGluefulSplash() { /* Legacy compatibility; splash UI removed. */ }</script>
-
-  
-
-
   <!-- =====================================================
        AUTH SCREEN
   ====================================================== -->
@@ -8919,10 +8914,13 @@
         const name=file.name.toLowerCase();
 
         if(name.endsWith('.pdf')) {
-          // Render the PDF ourselves with PDF.js. This avoids Android/iOS
-          // iframe/PDF-plugin differences and works inside the Glueful modal.
+          // Load PDF.js only when the user opens a PDF preview.
+          await window.ensureGluefulResumeLibraries(["pdfjs"]);
           await renderCandidateResumePdf(file, body);
           return;
+        }
+        if(name.endsWith('.docx')) {
+          await window.ensureGluefulResumeLibraries(["mammoth"]);
         }
 
         if(!candidateResumeText.trim()) {
@@ -18979,6 +18977,20 @@ await loadThemePreference(data.session.user);
         return;
       }
 
+      // Supabase can emit INITIAL_SESSION after getSession() already started the app.
+      // Avoid a second cache load/cloud query for the same signed-in account.
+      if (
+        session?.user?.id &&
+        DATA_USER_ID === session.user.id &&
+        document.getElementById("main-app")?.style.display === "block" &&
+        !document.documentElement.hasAttribute("data-glueful-shell-pending")
+      ) {
+        window.__gluefulCurrentUser = session.user;
+        void syncPlacementPortalFromCloud(session.user);
+        if (session.access_token) void syncGluefulExtensionAuth(session);
+        return;
+      }
+
       appStarting = true;
 
       try {
@@ -19103,8 +19115,6 @@ await loadThemePreference(data.session.user);
          * The authenticated app is now ready:
          * session + user data + rendering are complete.
          */
-        hideGluefulSplash();
-
 
         /*
          * Reset the login button in case the user returns to
@@ -19156,7 +19166,6 @@ await loadThemePreference(data.session.user);
        * Authentication has determined that the login screen
        * is the correct screen to reveal.
        */
-      hideGluefulSplash();
 
       document.documentElement.removeAttribute("data-glueful-shell-pending");
       document.documentElement.removeAttribute("data-glueful-session");
