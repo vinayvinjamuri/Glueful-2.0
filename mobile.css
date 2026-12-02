@@ -341,3 +341,4 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 
 /* Car / motorcycle dashboard switch */
 @media(max-width:760px){#mobile-home .m-vehicle-type{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 12px;padding:5px;border:1px solid #e0e4e7;border-radius:13px;background:#fff}#mobile-home .m-vehicle-type button{min-height:43px;border:0;border-radius:9px;background:transparent;color:#6d7882;font-size:12px;font-weight:750}#mobile-home .m-vehicle-type button.active{background:#253746;color:#fff;box-shadow:0 3px 9px #1d2a3520}}
+@media(max-width:760px){body.cad-mode .shell{max-width:none;padding:0}#vehicle-viewer.cad-screen,#vehicle-viewer .cad-stage{height:100dvh;min-height:100dvh}#vehicle-viewer .cad-tools{top:12px;width:calc(100% - 22px)}#vehicle-viewer #cad-search{height:44px;font-size:13px}#vehicle-viewer .cad-actions button{height:42px;padding:0 10px}}
