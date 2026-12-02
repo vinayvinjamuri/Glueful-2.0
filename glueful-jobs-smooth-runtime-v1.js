@@ -7,8 +7,8 @@
   if(window.__GLUEFUL_JOBS_SMOOTH_RUNTIME_V1__) return;
   window.__GLUEFUL_JOBS_SMOOTH_RUNTIME_V1__=true;
 
-  const FEED='https://xztbhheexianejsvwpva.supabase.co/functions/v1/get-personalized-jobs';
-  const KEY=window.SUPABASE_KEY||'sb_publishable_91SKh77UlMjhwIcTimKyAg_Nbb_uVIN';
+  const FEED='https://egwhslmxlvinjtgnybij.supabase.co/functions/v1/get-personalized-jobs';
+  const KEY=window.SUPABASE_KEY||'sb_publishable_sT0cKclGWoyOu1-N5mfvrw_NO9o2PA1';
   const CACHE_KEY='glueful_jobs_feed_v1';
   const MAX_AGE=5*60*1000;
   const originalFetch=window.fetch.bind(window);
