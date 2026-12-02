@@ -1,8 +1,10 @@
-/* Glueful Service Worker — Current Build 2026-12-02
- * Network-only freshness policy. Never serve an older cached shell or asset.
+/* Glueful Service Worker — build 20261202-mobile-firstpaint-v1
+ * Network-only freshness policy: never serve an older cached shell or asset.
  * This worker intentionally does not pre-cache application files.
+ * Keep BUILD_ID identical to glueful-client-bootstrap-v1.js.
  */
-const CACHE_NAME = 'glueful-current-20261202-mobile-firstpaint-v1';
+const BUILD_ID = '20261202-mobile-firstpaint-v1';
+const CACHE_NAME = 'glueful-current-' + BUILD_ID;
 
 self.addEventListener('install', event => {
   event.waitUntil(self.skipWaiting());
