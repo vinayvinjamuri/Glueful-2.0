@@ -54,7 +54,7 @@ const repairs=[["Air filter replacement","▤"],["Engine oil replacement","◒"]
 const parts=[["housing","Airbox housing","Main enclosure","The enclosure that holds the filter element."],["filter","Air filter","Filter element","The replaceable filter element inside the airbox."],["lid","Airbox cover","Protective cover","The removable cover that closes the airbox."],["gasket","Cover seal","Sealing interface","Inspect the seal for damage before refitting."],["screw-1","Cover screw 01","Individual fastener","Fastener 1. Dimensions and torque require verified model-specific data."],["screw-2","Cover screw 02","Individual fastener","Fastener 2. Keep it organised during removal."],["screw-3","Cover screw 03","Individual fastener","Fastener 3. Dimensions and torque require verified model-specific data."],["screw-4","Cover screw 04","Individual fastener","Fastener 4. Keep it organised during removal."]];
 const steps=[["PREPARATION","Prepare your motorcycle","Switch off the engine, allow it to cool and secure the motorcycle on stable ground.","housing","Airbox housing"],["IDENTIFY","Locate the airbox","Find the air filter housing and identify the removable cover.","lid","Airbox cover"],["FASTENERS","Identify the cover screws","Inspect each fastener and confirm the correct tool and removal sequence from verified service information.","screw-1","Cover screw 01"],["OPEN","Remove the cover","After all retaining fasteners are removed, carefully release the cover without damaging the seal.","lid","Airbox cover"],["REPLACE","Replace the filter","Lift out the old filter. Inspect the housing and seat the correct replacement filter.","filter","Air filter"],["REASSEMBLE","Reassemble and inspect","Check the seal, refit the cover and tighten fasteners using verified model-specific specifications.","gasket","Cover seal"]];
 const $=id=>document.getElementById(id),state={vehicleType:"motorcycle",vehicle:vehicles[0],brand:"Bajaj",brandDomain:"bajajauto.com",brandModels:[],selected:"filter",step:0,exploded:true,done:new Set()};let api=null,workshopVehicle=null;
-function go(id){const target=id==="home"&&window.matchMedia("(max-width: 760px)").matches?"mobile-home":id;document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===target));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.go===id));if(id==="workshop")initWorkshop();if(id==="repair-options")renderRepairOptions();if(id==="vehicle-viewer")initVehicleViewer();if(id==="guide")renderGuide();window.scrollTo({top:0,behavior:"smooth"});}
+function go(id){const target=id==="home"&&window.matchMedia("(max-width: 760px)").matches?"mobile-home":id;document.body.classList.toggle("cad-mode",target==="vehicle-viewer");document.querySelectorAll(".screen").forEach(x=>x.classList.toggle("active",x.id===target));document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x.dataset.go===id));if(id==="workshop")initWorkshop();if(id==="repair-options")renderRepairOptions();if(id==="vehicle-viewer")initVehicleViewer();if(id==="guide")renderGuide();window.scrollTo({top:0,behavior:"smooth"});}
 function toast(t){$("toast").textContent=t;$("toast").classList.add("show");setTimeout(()=>$("toast").classList.remove("show"),1900);}
 function home(){ $("bike-name").textContent=state.vehicle;if($("mobile-bike-name"))$("mobile-bike-name").textContent=state.vehicle;if($("mobile-repairs")){$("mobile-repairs").innerHTML=repairs.map((r,i)=>'<button class="m-repair-card" '+(i?'disabled':'data-mobile-repair="air"')+'><span class="m-repair-symbol">'+r[1]+'</span><b>'+r[0]+'</b><small>'+(i?'Coming soon':'Explore repair →')+'</small></button>').join("");document.querySelectorAll("[data-mobile-repair]").forEach(b=>b.onclick=()=>{state.step=0;state.done.clear();go("workshop")});} $("repairs").innerHTML=repairs.map((r,i)=>'<button class="repair" '+(i?'disabled':'data-repair="air"')+'><i>'+r[1]+'</i><b>'+r[0]+'</b><small>'+(i?'Coming soon':'Explore repair ↗')+'</small></button>').join("");document.querySelectorAll("[data-repair]").forEach(b=>b.onclick=()=>{state.step=0;state.done.clear();go("workshop")});}
 function escapeBrandText(value){return String(value??"").replace(/[&<>"\']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\'":"&#39;"}[ch]));}
@@ -423,64 +423,71 @@ async function buildN250Reconstruction(){
  return n250SceneApi;
 }
 async function initVehicleViewer(){
- const isN250=state.brand==="Bajaj"&&/Pulsar N250/i.test(state.vehicle);
- const host=$("vehicle-3d-viewer"),photo=$("vehicle-photo"),status=$("vehicle-asset-status");
- if(!host||!photo||!status)return;
- const assemblyNav=$("n250-assembly-nav");if(assemblyNav&&!assemblyNav.dataset.bound){assemblyNav.dataset.bound="1";assemblyNav.addEventListener("click",e=>{const b=e.target.closest("[data-n250-assembly]");if(b&&n250SceneApi)n250SceneApi.setAssembly(b.dataset.n250Assembly);});}
- const explode=$("n250-explode");if(explode&&!explode.dataset.bound){explode.dataset.bound="1";explode.addEventListener("click",()=>n250SceneApi?.toggleExplode());}
- const reset=$("n250-reset-view");if(reset)reset.onclick=()=>n250SceneApi?.reset();
- $("full-bike-name").textContent=state.vehicle.toUpperCase();
- const model=state.vehicle.replace(state.brand+" ","");
- const photoUrl=modelImageCatalogue[model]||"";
- photo.src=photoUrl;photo.hidden=!photoUrl;
- host.hidden=true;status.textContent="CHECKING FOR MODEL-SPECIFIC 3D CAD…";
+ const host=$("vehicle-3d-viewer"),search=$("cad-search"),status=$("vehicle-asset-status"),explodeButton=$("cad-explode"),resetButton=$("cad-reset");
+ if(!host||!search||!status)return;
  if(vehicleViewerInstance){vehicleViewerInstance.dispose();vehicleViewerInstance=null;}
- const explorer=$("n250-cad-explorer");
- if(explorer)explorer.hidden=!isN250;
- if(isN250){
-  photo.hidden=true;status.textContent="BUILDING N250 VISUAL RECONSTRUCTION…";
-  try{n250SceneApi=await buildN250Reconstruction();renderN250AbsExplorer();status.textContent="INTERACTIVE 3D VISUAL RECONSTRUCTION · NOT OEM CAD · NOT TO SCALE";}
-  catch(error){console.error("N250 reconstruction viewer failed",error);host.hidden=true;status.textContent="3D VIEWER UNAVAILABLE · INTERACTIVE PARTS CATALOGUE BELOW";}
-  return;
- }
+ host.innerHTML="";host.hidden=false;status.textContent="";status.hidden=true;
+ search.value="";explodeButton.hidden=true;
  const slug=state.vehicle.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const assetUrl="./models/"+slug+"/vehicle.glb";
  try{
-  const assetCheck=await fetch(assetUrl,{method:"HEAD",cache:"no-store"});
-  if(!assetCheck.ok)throw new Error("No full-bike GLB is published for "+state.vehicle);
   const T=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
   const {OrbitControls}=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js");
   const {GLTFLoader}=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js");
   const gltf=await new GLTFLoader().loadAsync(assetUrl);
   if(!$("vehicle-viewer")?.classList.contains("active"))return;
-  host.hidden=false;photo.hidden=true;host.innerHTML="";
-  const scene=new T.Scene();scene.background=new T.Color(0x142231);
-  const camera=new T.PerspectiveCamera(35,host.clientWidth/Math.max(host.clientHeight,1),.01,1000);
+  const scene=new T.Scene();scene.background=new T.Color(0xf1f0ec);
+  const camera=new T.PerspectiveCamera(38,host.clientWidth/Math.max(host.clientHeight,1),.001,10000);
   const renderer=new T.WebGLRenderer({antialias:true,alpha:false,powerPreference:"high-performance"});
-  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(host.clientWidth,host.clientHeight);
-  renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;host.append(renderer.domElement);
-  const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.target.set(0,.5,0);
-  scene.add(new T.HemisphereLight(0xffffff,0x3a4654,2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setSize(host.clientWidth,host.clientHeight);renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;host.append(renderer.domElement);
+  const controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;
+  scene.add(new T.HemisphereLight(0xffffff,0x7a7a7a,2));
   const key=new T.DirectionalLight(0xffffff,3);key.position.set(4,8,6);scene.add(key);
-  const fill=new T.DirectionalLight(0x9bcfff,1.6);fill.position.set(-5,3,-4);scene.add(fill);
-  const bike=gltf.scene;scene.add(bike);
-  const box=new T.Box3().setFromObject(bike),size=box.getSize(new T.Vector3()),center=box.getCenter(new T.Vector3());
-  const maxAxis=Math.max(size.x,size.y,size.z)||1;bike.scale.multiplyScalar(4/maxAxis);bike.position.sub(center.multiplyScalar(4/maxAxis));
-  const scaled=new T.Box3().setFromObject(bike),scaledSize=scaled.getSize(new T.Vector3()),target=scaled.getCenter(new T.Vector3());
-  controls.target.copy(target);const distance=Math.max(scaledSize.x,scaledSize.y,scaledSize.z)*1.8;
-  camera.position.copy(target.clone().add(new T.Vector3(distance*.9,distance*.55,distance*1.25)));
-  camera.near=Math.max(.001,distance/100);camera.far=distance*100;camera.updateProjectionMatrix();controls.minDistance=distance*.35;controls.maxDistance=distance*8;
-  let frame;const animate=()=>{frame=requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);};animate();
+  const fill=new T.DirectionalLight(0xffffff,1.5);fill.position.set(-5,3,-4);scene.add(fill);
+  const model=gltf.scene;scene.add(model);
+  const bounds=new T.Box3().setFromObject(model),size=bounds.getSize(new T.Vector3()),center=bounds.getCenter(new T.Vector3());
+  const scale=4/(Math.max(size.x,size.y,size.z)||1);model.scale.setScalar(scale);model.position.sub(center.multiplyScalar(scale));
+  const fitted=new T.Box3().setFromObject(model),fittedSize=fitted.getSize(new T.Vector3()),target=fitted.getCenter(new T.Vector3());
+  controls.target.copy(target);const distance=Math.max(fittedSize.x,fittedSize.y,fittedSize.z)*1.65;
+  camera.position.copy(target.clone().add(new T.Vector3(distance*.9,distance*.55,distance*1.25)));camera.near=Math.max(.001,distance/1000);camera.far=distance*100;camera.updateProjectionMatrix();controls.minDistance=distance*.2;controls.maxDistance=distance*8;
+  const nodes=[],meshes=[];
+  model.traverse(node=>{nodes.push(node);if(node.isMesh){node.userData.gluefulOriginalPosition=node.position.clone();node.userData.gluefulOriginalVisible=node.visible;meshes.push(node);}});
+  let activeMeshes=[],exploded=false,frame=0,originalCamera=camera.position.clone(),originalTarget=controls.target.clone();
+  const materialCache=new Map();
+  function resetExplode(){for(const mesh of meshes){if(mesh.userData.gluefulOriginalPosition)mesh.position.copy(mesh.userData.gluefulOriginalPosition);}exploded=false;explodeButton.textContent="Explode"; }
+  function searchAssembly(value){
+   resetExplode();const q=value.trim().toLowerCase();
+   if(!q){for(const mesh of meshes)mesh.visible=mesh.userData.gluefulOriginalVisible;activeMeshes=[];explodeButton.hidden=true;return;}
+   const roots=nodes.filter(node=>node.name&&node.name.toLowerCase().includes(q)&&node!==model);
+   let matched=[];
+   for(const root of roots){root.traverse(node=>{if(node.isMesh&&!matched.includes(node))matched.push(node);});}
+   if(!matched.length)matched=meshes.filter(mesh=>mesh.name.toLowerCase().includes(q));
+   if(!matched.length){for(const mesh of meshes)mesh.visible=false;activeMeshes=[];explodeButton.hidden=true;status.hidden=false;status.textContent="No matching CAD component";return;}
+   status.hidden=true;const set=new Set(matched);for(const mesh of meshes)mesh.visible=set.has(mesh);
+   activeMeshes=matched;explodeButton.hidden=matched.length<2;
+   const box=new T.Box3();matched.forEach(mesh=>box.expandByObject(mesh));const c=box.getCenter(new T.Vector3()),s=box.getSize(new T.Vector3()),d=Math.max(s.x,s.y,s.z)*2.2;
+   controls.target.copy(c);camera.position.copy(c.clone().add(new T.Vector3(d*.9,d*.6,d*1.3)));camera.near=Math.max(.001,d/1000);camera.far=d*100;camera.updateProjectionMatrix();controls.update();
+  }
+  function toggleExplode(){
+   if(!activeMeshes.length)return;
+   exploded=!exploded;
+   if(!exploded){resetExplode();return;}
+   const box=new T.Box3();activeMeshes.forEach(mesh=>box.expandByObject(mesh));const center=box.getCenter(new T.Vector3());
+   const plans=activeMeshes.map(mesh=>{mesh.updateWorldMatrix(true,false);const world=mesh.getWorldPosition(new T.Vector3()),dir=world.sub(center);if(dir.lengthSq()<1e-8)dir.set(Math.random()-.5,Math.random()-.5,Math.random()-.5);dir.normalize();const parent=mesh.parent;const origin=parent.worldToLocal(mesh.getWorldPosition(new T.Vector3()));const shifted=parent.worldToLocal(mesh.getWorldPosition(new T.Vector3()).add(dir.multiplyScalar(Math.max(box.getSize(new T.Vector3()).length()*.16,.08))));return {mesh,offset:shifted.sub(origin)};});
+   plans.forEach(({mesh,offset})=>mesh.position.copy(mesh.userData.gluefulOriginalPosition).add(offset));
+   explodeButton.textContent="Assemble";
+  }
+  search.oninput=()=>searchAssembly(search.value);
+  explodeButton.onclick=toggleExplode;
+  resetButton.onclick=()=>{resetExplode();search.value="";searchAssembly("");camera.position.copy(originalCamera);controls.target.copy(originalTarget);controls.update();};
+  const animate=()=>{frame=requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);};animate();
   const resize=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});resize.observe(host);
-  vehicleViewerInstance={dispose(){cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();}};
-  status.textContent="3D CAD MODEL · "+state.vehicle.toUpperCase();
+  vehicleViewerInstance={dispose(){cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();controls.dispose();}};
  }catch(error){
-  host.hidden=true;
-  status.textContent=photoUrl?"FULL-VEHICLE CAD NOT AVAILABLE · REFERENCE PHOTO SHOWN":"FULL-VEHICLE CAD AND REFERENCE PHOTO UNAVAILABLE";
-  console.info("No full-bike GLB found at",assetUrl);
+  host.hidden=true;status.hidden=false;status.textContent="3D CAD FILE NOT AVAILABLE FOR THIS MODEL";
+  console.info("No licensed model-specific CAD asset found:",assetUrl,error);
  }
 }
-
 function select(id){state.selected=id;renderParts();api?.select(id);$("selected-caption").textContent="Selected: "+(parts.find(p=>p[0]===id)?.[1]||id);}
 function renderParts(){const query=String($("part-search")?.value||"").trim().toLowerCase();const visibleParts=parts.filter(p=>p.slice(1).join(" ").toLowerCase().includes(query));$("parts").innerHTML=visibleParts.map(p=>'<button class="part '+(state.selected===p[0]?"active":"")+'" data-part="'+p[0]+'"><i>'+ (p[0].startsWith("screw")?"⊙":"◇")+'</i><b>'+p[1]+'</b></button>').join("");document.querySelectorAll("[data-part]").forEach(b=>b.onclick=()=>select(b.dataset.part));const p=parts.find(p=>p[0]===state.selected)||parts[1];$("part-name").textContent=p[1];$("part-desc").textContent=p[3];$("part-count").textContent=visibleParts.length+" / "+parts.length+" PARTS";}
 function initWorkshop(){
