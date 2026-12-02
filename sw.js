@@ -16,6 +16,7 @@ const JOBS_SMOOTH_LOGOS= './glueful-jobs-smooth-logos-v1.js';
 const JOBS_FEED_RECOVERY= './glueful-jobs-feed-recovery-v2.js';
 const OFFICIAL_LINK_GUARD= './glueful-jobs-official-link-guard-v1.js';
 const MOBILE_UPDATE_GUARD= './glueful-mobile-update-guard-v1.js';
+const RESUME_STUDIO_BRIDGE= './glueful-resume-studio-supabase-bridge.js';
 
 self.addEventListener('install', event => event.waitUntil(self.skipWaiting()));
 self.addEventListener('activate', event => {
