@@ -270,3 +270,55 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 /* Normalize the visible motorcycle silhouette, not the transparent source canvas. */
 #vehicles .model-card-visual{position:relative!important;overflow:hidden!important}
 #vehicles .model-card-visual img{position:absolute!important;left:50%!important;top:50%!important;width:auto!important;height:100%!important;max-width:none!important;max-height:none!important;object-fit:fill!important;object-position:center!important;transform:translate(calc(-50% + var(--bike-x-offset,0%)),calc(-50% + var(--bike-y-offset,0%))) scale(var(--bike-fit-scale,1))!important;transform-origin:center!important}
+
+
+/* Glueful visual catalogue — mobile-first light design */
+@media(max-width:760px){
+  :root{color-scheme:light;--bg:#f5f6f7;--panel:#ffffff;--panel2:#eef0f2;--line:#dfe3e7;--text:#20252b;--muted:#737d87;--blue:#426b89;--green:#36876a}
+  body{background:#f5f6f7!important;color:#20252b!important}
+  .shell{max-width:100%;padding:0 16px 70px!important}
+  header{height:58px!important;border-bottom:1px solid #e2e5e8!important;background:#f5f6f7!important}
+  .brand{color:#20252b!important;font-size:20px!important}
+  .brand b{background:#263746!important;color:#fff!important;border-radius:9px!important}
+  .local{color:#737d87!important}
+  #mobile-home{padding:0!important}
+  #mobile-home .m-hero{display:none!important}
+  #mobile-home .m-select-section{padding:26px 0 30px!important}
+  #mobile-home .m-section-heading{display:flex!important;align-items:flex-end!important;margin:0 0 10px!important}
+  #mobile-home .m-section-heading h2{font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif!important;font-size:clamp(29px,8vw,38px)!important;font-weight:760!important;letter-spacing:-1.5px!important;line-height:1.05!important;color:#20252b!important}
+  #mobile-home .m-section-heading h2 i{font-style:normal!important;color:#6c879d!important}
+  #mobile-home .m-kicker{font-size:9px!important;letter-spacing:1.4px!important;color:#73808b!important;font-weight:800!important;margin:0 0 9px!important}
+  #mobile-home .m-index{font-size:9px!important;color:#87919a!important}
+  #mobile-home .m-section-note{display:block!important;font-size:13px!important;line-height:1.55!important;color:#69747e!important;margin:0 0 18px!important;max-width:440px}
+  #mobile-home .m-brand-search{display:flex!important;align-items:center!important;gap:10px!important;height:48px!important;padding:0 13px!important;margin:0 0 16px!important;border:1px solid #dce1e5!important;border-radius:12px!important;background:#fff!important;box-shadow:0 3px 12px #202b3508!important}
+  #mobile-home .m-brand-search>span{color:#6c7b87!important;font-size:21px!important}
+  #mobile-home .m-brand-search input{min-width:0!important;flex:1!important;border:0!important;outline:0!important;background:transparent!important;color:#20252b!important;font-size:13px!important}
+  #mobile-home .m-brand-search input::placeholder{color:#929ba3!important}
+  #mobile-home .m-brand-search small{display:none!important}
+  #mobile-home .m-brand-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:10px!important;margin:0!important}
+  #mobile-home .m-brand{display:flex!important;min-width:0!important;min-height:116px!important;padding:13px 6px 11px!important;gap:8px!important;border:1px solid #e0e4e7!important;border-radius:13px!important;background:#fff!important;color:#20252b!important;box-shadow:0 3px 12px #1d2a3508!important;transition:transform .18s,border-color .18s,box-shadow .18s!important}
+  #mobile-home .m-brand:active{transform:scale(.975)!important;border-color:#91a7b8!important;background:#f9fbfc!important}
+  #mobile-home .m-brand-logo{width:52px!important;height:48px!important;padding:5px!important;border-radius:10px!important;background:#fff!important}
+  #mobile-home .m-brand-logo img{width:100%!important;height:100%!important;object-fit:contain!important}
+  #mobile-home .m-brand-logo .m-brand-fallback{font-size:15px!important;color:#344653!important;background:#edf1f4!important;border-radius:8px!important}
+  #mobile-home .m-brand-name{font-size:12px!important;line-height:1.2!important;font-weight:750!important;color:#222a30!important;text-align:center!important;overflow-wrap:anywhere}
+  #mobile-home .m-brand-meta{font-size:8px!important;line-height:1.2!important;letter-spacing:.65px!important;color:#89939c!important;text-transform:uppercase!important}
+  #vehicles{padding-top:18px!important}
+  #vehicles .back,.back{color:#64717c!important}
+  #vehicles h1{font-size:clamp(30px,8vw,40px)!important;letter-spacing:-1.5px!important;color:#20252b!important}
+  #vehicles .intro{color:#6d7882!important;font-size:13px!important}
+  #vehicles .model-family-heading{color:#68747e!important;font-size:10px!important;letter-spacing:1.5px!important;text-transform:uppercase!important;font-weight:800!important;margin:24px 0 10px!important}
+  #vehicles .vehicle-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important;margin-top:0!important}
+  #vehicles .model-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:7px!important;min-height:0!important;padding:9px!important;border:1px solid #e0e4e7!important;border-radius:13px!important;background:#fff!important;color:#20252b!important;box-shadow:0 3px 12px #1d2a3508!important}
+  #vehicles .model-card-visual{height:116px!important;border-radius:8px!important;background:linear-gradient(180deg,#fafbfc,#f0f2f4)!important}
+  #vehicles .model-card-copy{gap:4px!important;padding:3px 3px 5px!important}
+  #vehicles .model-card-copy b{font-size:12px!important;line-height:1.25!important;color:#252c32!important}
+  #vehicles .model-card-copy small{font-size:9px!important;color:#89939c!important}
+  #repair-options{padding-top:18px!important}
+  #repair-options h1{font-size:clamp(30px,8vw,40px)!important;letter-spacing:-1.5px!important;color:#20252b!important}
+  #repair-options .intro{color:#6d7882!important}
+}
+@media(max-width:380px){
+  #mobile-home .m-brand-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  #vehicles .model-card-visual{height:102px!important}
+}
