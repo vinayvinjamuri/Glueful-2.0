@@ -8,7 +8,7 @@
   function style(){
     if(document.getElementById(STYLE_ID))return;
     const s=document.createElement('style');s.id=STYLE_ID;s.textContent=`
-      #${ITEM_ID}{-webkit-tap-highlight-color:transparent!important;appearance:none!important;-webkit-appearance:none!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;outline:0!important;color:inherit!important;cursor:pointer!important;margin:0!important;padding:0!important;font:inherit!important;text-align:center!important;text-decoration:none!important;}
+      #${ITEM_ID}{-webkit-tap-highlight-color:transparent!important;appearance:none!important;-webkit-appearance:none!important;background:transparent!important;background-image:none!important;border:0!important;box-shadow:none!important;outline:0!important;color:#A7B0C0!important;cursor:pointer!important;margin:0!important;padding:0!important;font:inherit!important;text-align:center!important;text-decoration:none!important;}
       #${ITEM_ID},#${ITEM_ID} *{box-sizing:border-box!important;}
       #${ITEM_ID}{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:3px!important;line-height:1!important;}
       #${ITEM_ID} .orbit-nav-icon{width:28px!important;height:28px!important;display:grid!important;place-items:center!important;font-size:20px!important;line-height:1!important;border-radius:9px!important;}
