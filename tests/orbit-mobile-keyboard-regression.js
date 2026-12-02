@@ -11,7 +11,9 @@ assert.ok(loaderSource.includes("glueful-orbit-ui-v16.js?v=2"));
 assert.doesNotMatch(loaderSource, /glueful-orbit-ui-v6\.js/);
 assert.doesNotMatch(loaderSource, /glueful-orbit-ui-v14\.js/);
 assert.doesNotMatch(loaderSource, /glueful-orbit-ui-v15\.js/);
-assert.match(serviceWorkerSource, /glueful-cache-v161-current/);
+assert.match(serviceWorkerSource, /glueful-current-20261202-mobile-firstpaint-v1/);
+assert.match(serviceWorkerSource, /cache:\s*[\x27"]no-store[\x27"]/);
+assert.match(serviceWorkerSource, /caches\.delete\(key\)/);
 
 assert.match(orbitSource, /__GLUEFUL_ORBIT_UI_V16__/);
 assert.match(orbitSource, /height:100dvh !important/);
