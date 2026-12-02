@@ -291,7 +291,7 @@ function chooseVehicle(){
     const visual=image
      ? '<span class="model-card-visual"><img src="'+image+'" alt="'+safe+' motorcycle" loading="lazy" onerror="this.parentElement.classList.add(\'image-unavailable\');this.remove()"></span>'
      : '<span class="model-card-visual image-unavailable" aria-hidden="true"><span class="model-visual-placeholder"></span></span>';
-    return '<button class="vehicle-option model-card" type="button" data-family="All models" data-model="'+safe.replace(/"/g,"&quot;")+'">'+visual+'<span class="model-card-copy"><b>'+safe+'</b><small>Bajaj</small></span></button>';
+    return '<button class="vehicle-option model-card" type="button" data-family="'+family.replace(/"/g,"&quot;")+'" data-model="'+safe.replace(/"/g,"&quot;")+'">'+visual+'<span class="model-card-copy"><b>'+safe+'</b><small>Bajaj</small></span></button>';
    }).join("");
    return cards?'<h3 class="model-family-heading">'+family+'</h3>'+cards:"";
   }).join("");
