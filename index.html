@@ -5126,6 +5126,19 @@
   <!-- Mobile dashboard header: keep the injected menu, greeting and CTA
        in one measured row so the stats grid cannot overlap the subtitle. -->
   <style id="glueful-mobile-dashboard-header-fix">
+    /* Orbit is injected at runtime and must not inherit the dark body text
+       color while sitting on the dark bottom-navigation surface. */
+    html body #glueful-orbit-nav-item {
+      color:#A7B0C0 !important;
+    }
+    html body #glueful-orbit-nav-item .orbit-nav-icon,
+    html body #glueful-orbit-nav-item .orbit-nav-label {
+      color:inherit !important;
+    }
+    html body #glueful-orbit-nav-item.glueful-orbit-active {
+      color:#8B5CF6 !important;
+    }
+
     @media (max-width:700px) {
       body.glueful-authenticated #view-dashboard > .view-header {
         display:grid !important;
