@@ -304,7 +304,7 @@
     } catch (_) {}
 
     if (!title.textContent.trim() || /^dashboard$/i.test(title.textContent.trim())) {
-      title.textContent = "Hi there 👋";
+      title.textContent = "";
     }
   }
 
