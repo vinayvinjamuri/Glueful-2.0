@@ -116,13 +116,51 @@
         body.glueful-applications-apple #view-applications>:not(.view-header):not(#glueful-applications-workspace-v1){width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;transform:none!important;}
       }
       @media(max-width:767px){
-        body.glueful-applications-apple #view-applications{position:relative!important;left:auto!important;transform:none!important;width:100%!important;max-width:none!important;margin:0!important;padding:18px 13px 96px!important;display:block!important;overflow:visible!important;}
-        body.glueful-applications-apple #view-applications>.view-header{display:block!important;min-height:0!important;margin-bottom:18px!important;}
-        body.glueful-applications-apple #view-applications .view-title{font-size:28px!important;letter-spacing:-.8px!important;}
-        body.glueful-applications-apple #view-applications .view-subtitle{font-size:13px!important;}
-        body.glueful-applications-apple #view-applications>#glueful-applications-workspace-v1{display:none!important;}
-        body.glueful-applications-apple #glueful-dashboard-hamburger{display:flex!important;}
-        body.glueful-applications-apple #view-applications>:not(.view-header):not(#glueful-applications-workspace-v1){width:100%!important;max-width:none!important;margin-left:0!important;margin-right:0!important;transform:none!important;}
+        body.glueful-applications-apple #view-applications{
+          position:relative!important;left:auto!important;right:auto!important;top:auto!important;
+          transform:none!important;width:100%!important;max-width:100%!important;min-width:0!important;
+          margin:0!important;padding:16px 12px calc(104px + env(safe-area-inset-bottom))!important;
+          display:flex!important;flex-direction:column!important;gap:14px!important;overflow:visible!important;
+          box-sizing:border-box!important;
+        }
+        body.glueful-applications-apple #view-applications>.view-header{
+          order:0!important;position:relative!important;inset:auto!important;transform:none!important;
+          display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:space-between!important;
+          gap:10px!important;width:100%!important;min-height:0!important;margin:0 0 4px!important;padding:0!important;
+        }
+        body.glueful-applications-apple #view-applications .view-title{
+          font-size:clamp(24px,6vw,29px)!important;line-height:1.12!important;letter-spacing:-.7px!important;
+          overflow-wrap:anywhere!important;flex:1 1 100%!important;
+        }
+        body.glueful-applications-apple #view-applications .view-subtitle{font-size:13px!important;line-height:1.4!important;flex:1 1 100%!important;}
+        body.glueful-applications-apple #view-applications .view-header>button,
+        body.glueful-applications-apple #view-applications .view-header>a{
+          position:static!important;inset:auto!important;transform:none!important;float:none!important;
+          flex:0 0 auto!important;width:auto!important;max-width:100%!important;min-height:42px!important;
+          margin:2px 0 0!important;white-space:normal!important;
+        }
+        body.glueful-applications-apple #glueful-dashboard-hamburger{display:flex!important;position:static!important;flex:0 0 40px!important;}
+        body.glueful-applications-apple #view-applications>#glueful-applications-workspace-v1{
+          order:20!important;display:grid!important;grid-template-columns:minmax(0,1fr)!important;
+          gap:12px!important;width:100%!important;max-width:100%!important;min-width:0!important;margin:4px 0 0!important;
+          position:static!important;inset:auto!important;transform:none!important;align-self:stretch!important;
+        }
+        body.glueful-applications-apple #glueful-applications-workspace-v1 .gf-app-side-card{
+          width:100%!important;max-width:100%!important;min-width:0!important;padding:15px!important;border-radius:16px!important;
+          margin:0!important;overflow:hidden!important;
+        }
+        body.glueful-applications-apple #glueful-applications-workspace-v1 .gf-app-card-head{gap:9px!important;margin-bottom:12px!important;}
+        body.glueful-applications-apple #glueful-applications-workspace-v1 .gf-app-card-head h3{font-size:16px!important;}
+        body.glueful-applications-apple #glueful-applications-workspace-v1 .gf-app-donut{width:72px!important;height:72px!important;}
+        body.glueful-applications-apple #glueful-applications-workspace-v1 .gf-app-legend{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important;}
+        body.glueful-applications-apple #glueful-applications-workspace-v1 .gf-app-tip{font-size:11px!important;padding:10px!important;}
+        body.glueful-applications-apple #glueful-applications-workspace-v1 .gf-app-quick-card button{min-height:46px!important;height:auto!important;font-size:13px!important;}
+        body.glueful-applications-apple #view-applications>:not(.view-header):not(#glueful-applications-workspace-v1){
+          position:relative!important;left:auto!important;right:auto!important;transform:none!important;
+          width:100%!important;max-width:100%!important;min-width:0!important;margin-left:0!important;margin-right:0!important;
+          box-sizing:border-box!important;
+        }
+        body.glueful-applications-apple #view-applications *{min-width:0;}
       }
       @media(prefers-reduced-motion:reduce){body.glueful-applications-apple #view-applications *{scroll-behavior:auto!important;transition:none!important}}
     `;
