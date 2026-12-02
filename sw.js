@@ -2,7 +2,7 @@
  * Network-only freshness policy. Never serve an older cached shell or asset.
  * This worker intentionally does not pre-cache application files.
  */
-const CACHE_NAME = 'glueful-current-20261202-mobile-clean-01';
+const CACHE_NAME = 'glueful-current-20261202-mobile-firstpaint-v1';
 
 self.addEventListener('install', event => {
   event.waitUntil(self.skipWaiting());
