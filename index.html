@@ -8928,6 +8928,10 @@ document.addEventListener("click", (event)=>{
         console.warn("Glueful: view target not found:", targetId);
       }
 
+      // Keep dashboard-only presentation state in lockstep with the active view.
+      // This prevents dashboard pseudo-elements/styles leaking onto other screens.
+      document.body.classList.toggle("glueful-apple-dashboard", view === "dashboard");
+
       // Keep the bottom navigation state synchronized.
       document.querySelectorAll(".nav-btn").forEach(btn => {
         btn.classList.toggle("active", btn.dataset.view === view);
