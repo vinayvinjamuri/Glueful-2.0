@@ -481,6 +481,10 @@
     font-size:9px!important;line-height:1.2!important;white-space:nowrap!important;
     overflow:hidden!important;text-overflow:ellipsis!important;margin:4px 0 0!important;
   }
+  body.glueful-dashboard-fixed #view-dashboard .view-header .view-title + .view-subtitle {
+    position:static!important;inset:auto!important;margin:4px 0 0!important;
+    transform:none!important;top:auto!important;left:auto!important;right:auto!important;
+  }
   body.glueful-dashboard-fixed #view-dashboard #stats .stat-card:last-child {
     grid-column:1 / -1!important;width:calc(50% - 5px)!important;justify-self:center!important;
   }
