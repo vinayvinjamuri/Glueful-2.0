@@ -490,6 +490,8 @@
     width:auto!important;max-width:none!important;margin:0!important;padding:0!important;
     transform:none!important;white-space:nowrap!important;
   }
+  body.glueful-dashboard-fixed #view-dashboard .view-subtitle {display:none!important}
+
   body.glueful-dashboard-fixed #view-dashboard #stats .stat-card:last-child {
     grid-column:1 / -1!important;width:calc(50% - 5px)!important;justify-self:center!important;
   }
