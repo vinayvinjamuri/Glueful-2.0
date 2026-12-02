@@ -45,6 +45,7 @@ function mobileSkip(name,src){
   dashboard:new Set([
    'glueful-dashboard-fixed-v1.js','glueful-dashboard-header-fix-v1.js',
    'glueful-dashboard-hamburger-v2.js','glueful-dashboard-approved-v1.js',
+   'glueful-dashboard-apple-v1.js','glueful-dashboard-layout-authoritative-v1.js',
    'glueful-dashboard-apple-layout-v1.js',
    'glueful-dashboard-reference-step1-v1.js','glueful-dashboard-reference-step2-v1.js',
    'glueful-dashboard-reference-step3-v1.js','glueful-dashboard-reference-step4-v1.js',
