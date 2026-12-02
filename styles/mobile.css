@@ -33,6 +33,20 @@
     overflow:visible!important;
   }
   .app-view:not(.active){display:none!important}
+  /* One active screen only. Inline display and hidden attributes are synchronized by switchView. */
+  .app-view:not(.active),
+  .app-view[hidden]{
+    display:none!important;visibility:hidden!important;pointer-events:none!important;
+  }
+  .app-view.active:not([hidden]){
+    display:block!important;visibility:visible!important;pointer-events:auto!important;
+  }
+  /* Dashboard-specific greeting and visual shell must never bleed into other screens. */
+  body:not(.glueful-apple-dashboard) #view-dashboard .view-title::before{content:none!important;display:none!important}
+  body.glueful-apple-dashboard #view-applications,
+  body.glueful-apple-dashboard #view-interviews,
+  body.glueful-apple-dashboard #view-jobs,
+  body.glueful-apple-dashboard #view-resumes{visibility:hidden!important;pointer-events:none!important}
   .view-header{
     position:relative!important;inset:auto!important;transform:none!important;
     display:flex!important;align-items:center!important;justify-content:space-between!important;
