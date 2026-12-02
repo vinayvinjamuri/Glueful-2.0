@@ -261,3 +261,8 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 /* Product cutout assets have transparent backgrounds; show the whole motorcycle without cropping. */
 #vehicles .model-card-visual{background:transparent!important}
 #vehicles .model-card-visual img{object-fit:contain!important;object-position:center!important;transform:none!important}
+
+
+/* Model photos enlarged by 60%; keep the full transparent motorcycle visible. */
+#vehicles .model-card-visual{height:131px!important;overflow:hidden!important}
+#vehicles .model-card-visual img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;transform:none!important}
