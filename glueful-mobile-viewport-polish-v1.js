@@ -13,7 +13,12 @@
         /* The dashboard subtitle was absolutely positioned at its old desktop
            width, allowing it to escape the phone viewport. Constrain it to
            the title column without changing the header's existing layout. */
-        body.glueful-apple-dashboard #view-dashboard .view-header .view-subtitle{
+        body.glueful-apple-dashboard #view-dashboard .view-header .view-title{
+          width:100%!important; max-width:100%!important; min-width:0!important;
+          margin:0!important; box-sizing:border-box!important;
+          overflow:hidden!important; text-overflow:ellipsis!important;
+        }
+        body.glueful-apple-dashboard #view-dashboard .view-header .view-title + .view-subtitle{
           left:0!important;
           right:0!important;
           width:auto!important;
