@@ -92,6 +92,8 @@
   }
   function scheduleRoute(route) {
     if (!route || routePromises.has(route)) return;
+    // Dashboard is the launch screen: start its required modules immediately.
+    if (route === 'dashboard') { void loadRoute(route); return; }
     const run = () => { void loadRoute(route); };
     if ('requestIdleCallback' in window) window.requestIdleCallback(run, { timeout: 200 });
     else window.setTimeout(run, 0);
