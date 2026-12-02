@@ -129,18 +129,16 @@
 
   async function start() {
     installApplicationsDesktopLayout();
-    if ('serviceWorker' in navigator) {
-      try {
-        await navigator.serviceWorker.register('./sw.js?build=' + BUILD_ID, { updateViaCache: 'none' });
-        const registration = await navigator.serviceWorker.getRegistration();
-        if (registration?.update) void registration.update();
-      } catch (error) {
-        console.warn('[Glueful] Service worker update unavailable:', error);
-      }
-    }
+    // Load app-critical modules first. Service-worker registration/update is
+    // background maintenance and must never hold up the first dashboard render.
     for (const url of CORE) {
       try { await loadScript(url); }
       catch (error) { console.error('[Glueful] Core module failed:', url, error); }
+    }
+    if ('serviceWorker' in navigator) {
+      void navigator.serviceWorker.register('./sw.js?build=' + BUILD_ID, { updateViaCache: 'none' })
+        .then(registration => registration.update?.())
+        .catch(error => console.warn('[Glueful] Service worker update unavailable:', error));
     }
     document.documentElement.dataset.gluefulBuild = BUILD_ID;
     window.dispatchEvent(new CustomEvent('glueful:startup-ready', { detail: { buildId: BUILD_ID } }));
