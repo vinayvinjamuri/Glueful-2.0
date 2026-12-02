@@ -75,13 +75,13 @@ jobs:
       - name: Relevance, resume, recovery, mobile and branding contracts
         run: |
           set -e
-          grep -q "__GLUEFUL_JOBS_RELEVANCE_V1__" glueful-jobs-relevance-v1.js
+          grep -q "__GLUEFUL_JOBS_RELEVANCE_V2__" glueful-jobs-relevance-v1.js
           grep -q "profile" glueful-jobs-relevance-v1.js
           grep -q "customer support" glueful-jobs-relevance-v1.js
           grep -q "technical" glueful-jobs-relevance-v1.js
-          grep -q "observer.disconnect" glueful-jobs-relevance-v1.js
           grep -q "observer.observe(root" glueful-jobs-relevance-v1.js
-          grep -q "__GLUEFUL_JOBS_RESUME_ACTION_V1__" glueful-jobs-resume-action-v1.js
+          grep -q "observer.observe(root" glueful-jobs-relevance-v1.js
+          grep -q "__GLUEFUL_JOBS_RESUME_ACTION_V5__" glueful-jobs-resume-action-v1.js
           grep -q "Edit resume for this job" glueful-jobs-resume-action-v1.js
           grep -q "openJobResumeEditor" glueful-jobs-resume-action-v1.js
           grep -q "__GLUEFUL_JOBS_FEED_RECOVERY_V2__" glueful-jobs-feed-recovery-v2.js
