@@ -8,6 +8,7 @@
   function injectStyle(){
     if(document.getElementById(STYLE)) return;
     const s=document.createElement('style');s.id=STYLE;s.textContent=`
+      @media(max-width:767px){
       #glueful-jobs-v15 .g15-rail,#glueful-jobs-v15 .g15-company-rail{display:flex!important;flex-direction:row!important;flex-wrap:nowrap!important;width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:auto!important;overflow-y:hidden!important;-webkit-overflow-scrolling:touch!important;overscroll-behavior-x:contain!important;overscroll-behavior-y:auto!important;scroll-snap-type:x proximity!important;scroll-behavior:auto!important;touch-action:pan-x pan-y!important;scrollbar-width:none!important;-ms-overflow-style:none!important;gap:12px!important;padding-left:2px!important;padding-right:32px!important;box-sizing:border-box!important;user-select:none!important;-webkit-user-select:none!important}
       #glueful-jobs-v15 .g15-rail::-webkit-scrollbar,#glueful-jobs-v15 .g15-company-rail::-webkit-scrollbar{display:none!important}
       #glueful-jobs-v15 .g15-rail>*,#glueful-jobs-v15 .g15-company-rail>*{flex:0 0 auto!important;min-width:0!important;scroll-snap-align:start!important;scroll-snap-stop:normal!important}
@@ -23,6 +24,7 @@
       #glueful-jobs-v15 #g15-latest-company-jobs .g15-latest-card{flex:0 0 auto!important;width:100%!important;min-width:0!important;min-height:0!important;box-sizing:border-box!important;scroll-snap-align:none!important;cursor:pointer!important}
       #glueful-jobs-v15 #g15-latest-company-jobs .g15-latest-dots{display:none!important}
       #glueful-jobs-v15 #g15-latest-company-jobs .g15-latest-subtitle{font-size:12px!important;margin-bottom:10px!important}
+      }
     `;document.head.appendChild(s);
   }
   function dotsFor(rail){
