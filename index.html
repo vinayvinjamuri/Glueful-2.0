@@ -30,6 +30,11 @@
         }
       );
 
+    // Dashboard feature modules use the shared client through window.
+    // Keep the lexical binding for existing inline app code and expose the
+    // same instance for the independently loaded dashboard modules.
+    window.supabaseClient = supabaseClient;
+
     /*
      * SUPABASE JOB LISTINGS CONNECTION TEST
      * -------------------------------------
