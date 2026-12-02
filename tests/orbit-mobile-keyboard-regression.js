@@ -7,7 +7,7 @@ const careerSource = fs.readFileSync("glueful-orbit-career-engine-v1.js", "utf8"
 const loaderSource = fs.readFileSync("glueful-gmail-loader-v1.js", "utf8");
 const serviceWorkerSource = fs.readFileSync("sw.js", "utf8");
 
-assert.match(loaderSource, /glueful-orbit-ui-v16\\.js\\?v=2/);
+assert.ok(loaderSource.includes("glueful-orbit-ui-v16.js?v=2"));
 assert.doesNotMatch(loaderSource, /glueful-orbit-ui-v6\.js/);
 assert.doesNotMatch(loaderSource, /glueful-orbit-ui-v14\.js/);
 assert.doesNotMatch(loaderSource, /glueful-orbit-ui-v15\.js/);
