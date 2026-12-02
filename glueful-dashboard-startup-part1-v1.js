@@ -106,6 +106,22 @@
           margin:0 0 8px !important;
           min-height:42px !important;
         }
+        body.glueful-dashboard-fixed #view-dashboard .view-header > div:first-of-type {
+          position:absolute !important; left:52px !important; right:120px !important; top:0 !important;
+          width:auto !important; max-width:none !important; min-width:0 !important; margin:0 !important; padding:0 !important;
+        }
+        body.glueful-dashboard-fixed #view-dashboard .view-header > #glueful-dashboard-header-actions {
+          position:absolute !important; top:0 !important; right:0 !important; width:115px !important; max-width:115px !important;
+        }
+        body.glueful-dashboard-fixed #view-dashboard .view-header .view-title {
+          width:100% !important; max-width:100% !important; font-size:16px !important;
+          white-space:nowrap !important; overflow:hidden !important; text-overflow:ellipsis !important;
+        }
+        body.glueful-dashboard-fixed #view-dashboard .view-header .view-subtitle {
+          width:100% !important; max-width:100% !important; white-space:nowrap !important;
+          overflow:hidden !important; text-overflow:ellipsis !important;
+        }
+        body.glueful-dashboard-fixed #view-dashboard #ingestion-monitor { display:none !important; }
 
         body.glueful-dashboard-fixed #view-dashboard .view-title {
           font-size:24px !important;
@@ -353,10 +369,13 @@
     let node;
     while ((node = walker.nextNode())) nodes.push(node);
     nodes.forEach(function (textNode) {
+      const parent = textNode.parentElement;
+      if (parent && parent.closest("script,style,pre,code,textarea")) return;
       const value = String(textNode.nodeValue || "");
       if (!value.includes("\\n")) return;
-      const cleaned = value.replace(/(?:\\n)+/g, "");
-      if (cleaned !== value) textNode.nodeValue = cleaned;
+      const cleaned = value.replace(/\\n/g, "");
+      if (cleaned.trim() === "") textNode.remove();
+      else if (cleaned !== value) textNode.nodeValue = cleaned;
     });
   }
 
