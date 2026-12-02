@@ -31,14 +31,18 @@
     (document.head || document.documentElement).appendChild(link);
   })();
 
-  // Establish the dashboard's base paint before any asynchronous module work.
+  // Establish a stable phone first paint before DOM parsing reaches the app shell.
   (function installMobileFirstPaint() {
     const style = document.createElement('style');
     style.id = 'glueful-mobile-first-paint';
     style.textContent = `
       @media (max-width:767px) {
         html, body { background:#070A10!important; color:#F5F7FB; }
+        html[data-theme="light"], html[data-theme="light"] body {
+          background:#F5F7FB!important; color:#1D1D1F!important;
+        }
         body { min-width:320px; min-height:100vh; overflow-x:hidden; }
+        #glueful-splash { display:none!important; opacity:0!important; visibility:hidden!important; pointer-events:none!important; }
         #main-app { min-height:100vh; }
         #view-dashboard.active,
         #view-dashboard.glueful-single-view-visible {
@@ -120,9 +124,11 @@
     document.getElementById('glueful-splash')?.remove();
   }
 
+  // Remove the legacy splash synchronously; do not wait for DOMContentLoaded.
+  releaseLegacySplash();
+
   async function start() {
     installApplicationsDesktopLayout();
-    releaseLegacySplash();
     if ('serviceWorker' in navigator) {
       try {
         await navigator.serviceWorker.register('./sw.js?build=' + BUILD_ID, { updateViaCache: 'none' });
