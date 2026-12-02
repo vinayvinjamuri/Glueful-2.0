@@ -8,8 +8,8 @@
   if(window.__GLUEFUL_JOBS_FEED_RECOVERY_V2__) return;
   window.__GLUEFUL_JOBS_FEED_RECOVERY_V2__=true;
 
-  const API='https://xztbhheexianejsvwpva.supabase.co/rest/v1/job_listings';
-  const KEY='sb_publishable_91SKh77UlMjhwIcTimKyAg_Nbb_uVIN';
+  const API='https://egwhslmxlvinjtgnybij.supabase.co/rest/v1/job_listings';
+  const KEY='sb_publishable_sT0cKclGWoyOu1-N5mfvrw_NO9o2PA1';
 
   async function fetchJobs(){
     const url=`${API}?select=*&is_active=eq.true&order=posted_at.desc&limit=1000`;
