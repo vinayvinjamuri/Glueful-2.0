@@ -79,3 +79,6 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 .m-repair-card .m-repair-symbol{font-family:Georgia,serif;font-size:20px;color:#9a774f}
 .m-repair-card b{font-size:10px;color:#303234;line-height:1.35}
 .m-repair-card small{font-size:7px;letter-spacing:.8px;text-transform:uppercase;color:#9a8b78}
+
+/* Active mobile sub-screens must override the hidden desktop defaults. */
+#home.active,#vehicles.active,#workshop.active,#guide.active,#done.active{display:block}
