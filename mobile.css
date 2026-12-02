@@ -170,3 +170,11 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 #mobile-home .m-brand-fallback{width:42px!important;height:42px!important;font-size:16px!important}
 #mobile-home .m-brand-name{font-size:11px!important;line-height:1.25!important;font-weight:750!important;letter-spacing:0!important}
 #mobile-home .m-brand-meta{font-size:8px!important;line-height:1.2!important;letter-spacing:.7px!important}
+
+/* Larger manufacturer cards, logos and typography */
+#mobile-home .m-brand{min-height:132px!important;padding:14px 8px 12px!important;gap:9px!important}
+#mobile-home .m-brand-logo{width:58px!important;height:54px!important}
+#mobile-home .m-brand-logo img{max-width:56px!important;max-height:50px!important}
+#mobile-home .m-brand-fallback{width:46px!important;height:46px!important;font-size:17px!important}
+#mobile-home .m-brand-name{font-size:14px!important;line-height:1.2!important;font-weight:700!important}
+#mobile-home .m-brand-meta{font-size:10px!important;letter-spacing:1.1px!important}
