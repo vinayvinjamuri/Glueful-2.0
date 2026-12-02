@@ -313,8 +313,39 @@ function chooseVehicle(){
  }));
 }
 
+const n250AbsParts=[
+{n:1,part:"JR131809 / JR131898 / JR131980",name:"ABS hydraulic control unit",qty:"1",note:"JR131898 is twin-channel ABS; JR131980 is the wet ABS unit from Feb 2024. Confirm variant."},
+{n:2,part:"36JR0035",name:"Front master-cylinder to ABS hose",qty:"1",note:"Front hydraulic line."},
+{n:3,part:"36JR0034 / 36JR0085 / 36JR0218",name:"Front caliper to ABS hose",qty:"1",note:"36JR0085 is listed for twin-channel ABS; 36JR0218 from Feb 2024."},
+{n:4,part:"JR113800",name:"ABS unit bracket",qty:"2",note:"Catalogue quantity shown for N250."},
+{n:5,part:"JR131851",name:"Clamp assembly",qty:"1",note:"Hose / line retaining clamp."},
+{n:6,part:"KAED0608",name:"Small flanged bolt",qty:"2",note:"Fastener."},
+{n:7,part:"LAE00021",name:"M6×1 flanged bolt",qty:"4",note:"Fastener."},
+{n:8,part:"JR131852",name:"Hook",qty:"1",note:"Retaining hook."},
+{n:9,part:"JR113859",name:"ABS unit case",qty:"1",note:"Protective case."},
+{n:10,part:"DH161377",name:"M6×1 stepped flanged bolt",qty:"2",note:"Fastener."},
+{n:11,part:"GL131827",name:"Banjo bolt",qty:"4",note:"Hydraulic hose connection fastener."},
+{n:12,part:"DJ191026",name:"Copper washer",qty:"4",note:"Sealing washer."},
+{n:13,part:"36JR0086",name:"ABS unit to rear master-cylinder hose",qty:"1",note:"Twin-channel ABS only."},
+{n:14,part:"36JR0087",name:"ABS unit to rear caliper hose",qty:"1",note:"Twin-channel ABS only."},
+{n:15,part:"36JR0088",name:"Rear master-cylinder push-rod kit",qty:"1",note:"Twin-channel ABS only."},
+{n:16,part:"36JR0089",name:"Rear reservoir assembly kit",qty:"1",note:"Twin-channel ABS only."},
+{n:17,part:"JR121136",name:"Brake hose clamp",qty:"1",note:"From Feb 2024."}
+];
+let n250SelectedPart=1;
+function renderN250AbsExplorer(){
+ const host=$("n250-assembly-viewer"),list=$("n250-abs-parts");
+ if(!host||!list)return;
+ const part=n250AbsParts.find(x=>x.n===n250SelectedPart)||n250AbsParts[0];
+ const diagram=host.querySelectorAll("[data-abs-part]");
+ diagram.forEach(el=>{const active=Number(el.dataset.absPart)===n250SelectedPart;el.classList.toggle("selected",active);el.setAttribute("aria-pressed",String(active));});
+ list.innerHTML=n250AbsParts.map(x=>'<button class="n250-part-row '+(x.n===n250SelectedPart?'active':'')+'" data-n250-part="'+x.n+'"><span class="n250-part-no">'+x.n+'</span><span><b>'+x.name+'</b><small>'+x.part+'</small></span><em>×'+x.qty+'</em></button>').join("");
+ list.querySelectorAll("[data-n250-part]").forEach(b=>b.onclick=()=>{n250SelectedPart=Number(b.dataset.n250Part);renderN250AbsExplorer();});
+ $("n250-part-detail").innerHTML='<small>SELECTED CATALOGUE ITEM · FIG. '+part.n+'</small><h3>'+part.name+'</h3><b class="n250-oem">'+part.part+'</b><p>'+part.note+'</p><p class="n250-detail-meta">N250 quantity: '+part.qty+' · Plate 37 · Printed page 84</p>';
+}
 let vehicleViewerInstance=null;
 async function initVehicleViewer(){
+ const isN250=state.brand==="Bajaj"&&/Pulsar N250/i.test(state.vehicle);
  const host=$("vehicle-3d-viewer"),photo=$("vehicle-photo"),status=$("vehicle-asset-status");
  if(!host||!photo||!status)return;
  $("full-bike-name").textContent=state.vehicle.toUpperCase();
@@ -323,6 +354,9 @@ async function initVehicleViewer(){
  photo.src=photoUrl;photo.hidden=!photoUrl;
  host.hidden=true;status.textContent="CHECKING FOR MODEL-SPECIFIC 3D CAD…";
  if(vehicleViewerInstance){vehicleViewerInstance.dispose();vehicleViewerInstance=null;}
+ const explorer=$("n250-cad-explorer");
+ if(explorer)explorer.hidden=!isN250;
+ if(isN250){n250SelectedPart=1;renderN250AbsExplorer();status.textContent="2D INTERACTIVE ASSEMBLY · CATALOGUE-REFERENCED · NOT 3D CAD";return;}
  const slug=state.vehicle.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const assetUrl="./models/"+slug+"/vehicle.glb";
  try{
