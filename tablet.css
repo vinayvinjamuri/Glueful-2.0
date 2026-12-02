@@ -56,3 +56,6 @@
 
 /* Real model photos replace the old decorative silhouette layer. */
 #vehicles .model-card::before{display:none!important;content:none!important}
+
+/* The legacy vehicle silhouette belongs to text-only cards; real model photos must remain unobstructed. */
+#vehicles .vehicle-option::before{display:none!important;content:none!important;background:none!important}
