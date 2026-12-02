@@ -26,11 +26,11 @@
       document.documentElement.classList.add('glueful-booting');
       var style=document.createElement('style');
       style.id='glueful-boot-gate';
-      style.textContent='html.glueful-booting body > *{visibility:hidden!important}html.glueful-booting body{background:#F8F9FC!important;color:#141826!important}';
+      style.textContent='html.glueful-booting body > *{visibility:hidden!important}html.glueful-booting body{background:#F8F9FC!important;color:#141826!important}html.glueful-booting body::before{content:"Glueful\\A Loading your latest dashboard...";white-space:pre;position:fixed;inset:0;display:grid;place-content:center;text-align:center;line-height:2;color:#667085;font:600 16px/2 system-ui,sans-serif;z-index:2147483647}';
       (document.head||document.documentElement).appendChild(style);
       var reveal=function(){document.documentElement.classList.remove('glueful-booting');};
       window.addEventListener('glueful-initial-view-ready',reveal,{once:true});
-      setTimeout(function(){ if(document.documentElement.classList.contains('glueful-booting')){ console.error('[Glueful] Startup exceeded 12 seconds; revealing fallback UI.'); reveal(); } },12000);
+      setTimeout(function(){ if(document.documentElement.classList.contains('glueful-booting')){ console.error('[Glueful] Startup exceeded 30 seconds; revealing fallback UI.'); reveal(); } },30000);
     }catch(error){console.warn('[Glueful] Boot gate unavailable:',error);}
   })();
 
