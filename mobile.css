@@ -149,3 +149,15 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 #mobile-home .m-section-heading,#mobile-home .m-section-note{display:none!important}
 #mobile-home .m-brand-search{margin:0 0 14px!important}
 #mobile-home .m-brand-grid{margin-top:0!important}
+
+
+/* Manufacturer directory is the only landing screen on phone and tablet */
+#mobile-home{display:block!important}
+#home{display:none!important}
+#mobile-home .m-hero,
+#mobile-home .m-section-heading,
+#mobile-home .m-section-note{display:none!important}
+#mobile-home .m-select-section{padding:18px 0 24px!important}
+#mobile-home .m-brand-search{display:flex!important;margin:0 0 16px!important}
+#mobile-home .m-brand-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin:0!important}
+#mobile-home .m-brand{display:flex!important;min-width:0;min-height:112px!important}
