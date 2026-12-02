@@ -9,13 +9,13 @@
 
   /* One deployment id for the entire browser session. Change this on every
    * source deployment so the browser can never reuse an older Glueful asset. */
-  var BUILD_ID='20261202-mobile-dashboard-title-fix3';
+  var BUILD_ID='20261202-startup-freshness-fix1';
   window.__GLUEFUL_BUILD_ID__=BUILD_ID;
 
   (function installStartupRuntimeGuard(){
     try{
       var script=document.createElement('script');
-      script.src='./glueful-current-runtime-guard-v1.js?v=1';
+      script.src='./glueful-current-runtime-guard-v1.js?v=2';
       script.async=false;
       (document.head||document.documentElement).appendChild(script);
     }catch(error){console.warn('[Glueful] Runtime guard unavailable:',error);}
@@ -30,7 +30,7 @@
       (document.head||document.documentElement).appendChild(style);
       var reveal=function(){document.documentElement.classList.remove('glueful-booting');};
       window.addEventListener('glueful-initial-view-ready',reveal,{once:true});
-      setTimeout(reveal,1500);
+      setTimeout(function(){ if(document.documentElement.classList.contains('glueful-booting')){ console.error('[Glueful] Startup exceeded 12 seconds; revealing fallback UI.'); reveal(); } },12000);
     }catch(error){console.warn('[Glueful] Boot gate unavailable:',error);}
   })();
 
