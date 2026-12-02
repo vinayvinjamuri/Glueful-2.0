@@ -13,3 +13,12 @@
 #mobile-home .m-brand-search{display:flex!important;margin:0 0 16px!important}
 #mobile-home .m-brand-grid{display:grid!important;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px!important;margin:0!important}
 #mobile-home .m-brand{display:flex!important;min-width:0;min-height:112px!important}
+
+
+/* Slightly larger manufacturer logos and more legible card typography */
+#mobile-home .m-brand{min-height:126px!important;padding:13px 7px 11px!important;gap:9px!important}
+#mobile-home .m-brand-logo{width:58px!important;height:54px!important}
+#mobile-home .m-brand-logo img{max-width:56px!important;max-height:50px!important}
+#mobile-home .m-brand-fallback{width:42px!important;height:42px!important;font-size:16px!important}
+#mobile-home .m-brand-name{font-size:11px!important;line-height:1.25!important;font-weight:750!important;letter-spacing:0!important}
+#mobile-home .m-brand-meta{font-size:8px!important;line-height:1.2!important;letter-spacing:.7px!important}
