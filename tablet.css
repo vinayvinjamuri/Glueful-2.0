@@ -53,3 +53,6 @@
 #vehicles .model-card-copy b{font-size:13px;line-height:1.25}
 #vehicles .model-card-copy small{font-size:9px;color:#918a80}
 #vehicles .model-card-index,#vehicles .model-card-arrow{display:none!important}
+
+/* Real model photos replace the old decorative silhouette layer. */
+#vehicles .model-card::before{display:none!important;content:none!important}
