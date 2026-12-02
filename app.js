@@ -450,4 +450,22 @@ async function create3d(){
   highlight(state.selected);explode(state.exploded);$("loading").style.display="none";
  }catch(err){console.warn("3D unavailable",err);$("loading").style.display="none";$("fallback").hidden=false;}
 }
-$("open-repairs").onclick=()=>go("repair-options");$("change-bike").onclick=()=>{state.brand=brandCatalogue.find(b=>b.models.some(m=>state.vehicle.endsWith(m)))?.name||"Bajaj";chooseVehicle();go("vehicles")};document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));$("explode").onclick=()=>api?.explode(true);$("assemble").onclick=()=>api?.explode(false);$("focus").onclick=()=>api?.focus();$("reset-camera").onclick=()=>api?.reset();$("start-guide").onclick=()=>{state.step=0;go("guide")};$("show-part").onclick=()=>{state.selected=steps[state.step][3];go("workshop");api?.focus()};$("step-check").onchange=e=>{if(e.target.checked)state.done.add(state.step);else state.done.delete(state.step);};$("previous").onclick=()=>{state.step=Math.max(0,state.step-1);renderGuide()};$("next").onclick=()=>{if(state.step===5){$("done-bike").textContent=state.vehicle;$("done-count").textContent=state.done.size+" of 6";go("done")}else{state.step++;renderGuide()}};home();renderBrands();const partSearch=$("part-search");if(partSearch)partSearch.addEventListener("input",renderParts);const brandSearch=$("brand-search");if(brandSearch)brandSearch.addEventListener("input",()=>renderBrands(brandSearch.value));go("home");if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+$("open-repairs").onclick=()=>go("repair-options");
+const catalogueSource="https://ajayenterprisesindia.com/wp-content/uploads/2025/06/Pulsar_F250___N250.pdf";
+function initPartsCatalogue(){
+ const isN250=state.brand==="Bajaj"&&state.vehicle.toLowerCase().includes("n250");
+ $("catalogue-source-note").textContent=isN250?"Exploded diagrams from the Bajaj Pulsar F250 / N250 BS VI spare-parts catalogue (Rev. 08 Apr 2024).":"This catalogue is specifically for Bajaj Pulsar F250 / N250 BS VI. Do not use it as a parts reference for "+state.vehicle+".";
+ document.querySelectorAll("#catalogue-assembly-list button").forEach(button=>button.disabled=!isN250);
+ $("catalogue-pdf").hidden=!isN250;
+ if(!isN250){$("catalogue-pdf").removeAttribute("src");$("catalogue-assembly-title").textContent="No verified catalogue for this model";$("catalogue-open-source").hidden=true;return;}
+ $("catalogue-open-source").hidden=false;
+}
+$("open-2d-catalogue").onclick=()=>{initPartsCatalogue();go("parts-catalogue")};
+document.querySelectorAll("#catalogue-assembly-list button").forEach(button=>button.onclick=()=>{
+ const page=button.dataset.page,title=button.dataset.title;
+ document.querySelectorAll("#catalogue-assembly-list button").forEach(x=>x.classList.toggle("active",x===button));
+ $("catalogue-assembly-title").textContent=title;
+ $("catalogue-pdf").src=catalogueSource+"#page="+page+"&view=FitH";
+ $("catalogue-open-source").href=catalogueSource+"#page="+page;
+});
+$("change-bike").onclick=()=>{state.brand=brandCatalogue.find(b=>b.models.some(m=>state.vehicle.endsWith(m)))?.name||"Bajaj";chooseVehicle();go("vehicles")};document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>go(b.dataset.go));$("explode").onclick=()=>api?.explode(true);$("assemble").onclick=()=>api?.explode(false);$("focus").onclick=()=>api?.focus();$("reset-camera").onclick=()=>api?.reset();$("start-guide").onclick=()=>{state.step=0;go("guide")};$("show-part").onclick=()=>{state.selected=steps[state.step][3];go("workshop");api?.focus()};$("step-check").onchange=e=>{if(e.target.checked)state.done.add(state.step);else state.done.delete(state.step);};$("previous").onclick=()=>{state.step=Math.max(0,state.step-1);renderGuide()};$("next").onclick=()=>{if(state.step===5){$("done-bike").textContent=state.vehicle;$("done-count").textContent=state.done.size+" of 6";go("done")}else{state.step++;renderGuide()}};home();renderBrands();const partSearch=$("part-search");if(partSearch)partSearch.addEventListener("input",renderParts);const brandSearch=$("brand-search");if(brandSearch)brandSearch.addEventListener("input",()=>renderBrands(brandSearch.value));go("home");if("serviceWorker"in navigator)addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
