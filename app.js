@@ -363,7 +363,7 @@ async function buildN250Reconstruction(){
  const root=new T.Group();scene.add(root);
  const mat=(color,metalness=0,roughness=.55)=>new T.MeshStandardMaterial({color,metalness,roughness});
  const M={rubber:mat(0x17191b,0,.92),black:mat(0x25292c,.18,.5),frame:mat(0x3a4146,.72,.36),alloy:mat(0xaeb6b9,.82,.28),disc:mat(0xb9c0c2,.88,.28),gold:mat(0xb58a45,.72,.3),red:mat(0x9c3028,.25,.38),tank:mat(0x9c332a,.24,.3),seat:mat(0x17191c,0,.84),glass:mat(0x202a30,.15,.22),lamp:mat(0xf2e8c9,.1,.18),dark:mat(0x111719,.3,.55)};
- const groups={wheels:new T.Group(),front:new T.Group(),body:new T.Group(),engine:new T.Group(),rear:new T.Group()};
+ const groups={wheels:new T.Group(),front:new T.Group(),body:new T.Group(),engine:new T.Group(),rear:new T.Group(),abs:new T.Group()};
  Object.values(groups).forEach(g=>root.add(g));
  const meshes=[];
  function mesh(g,m,p,group,id){const o=new T.Mesh(g,m);o.position.set(...p);o.userData.part=id;groups[group].add(o);meshes.push(o);return o;}
@@ -376,6 +376,17 @@ async function buildN250Reconstruction(){
  wheel(-.675,"rear-wheel");wheel(.675,"front-wheel");
  // Twin disc brakes, hubs and sprocket details.
  for(const x of [-.675,.675]){mesh(new T.TorusGeometry(.16,.012,8,48),M.disc,[x,.31,.061],"wheels",x>0?"front-disc":"rear-disc").rotation.y=Math.PI/2;}
+// Selectable brake hardware and ABS routing; visual reference only.
+ mesh(new T.CylinderGeometry(.045,.045,.11,24),M.black,[.68,.34,.115],"front","front-caliper").rotation.x=Math.PI/2;
+ box(.11,.075,.13,M.gold,[.68,.34,.17],"front","front-caliper-body");
+ mesh(new T.CylinderGeometry(.038,.038,.1,20),M.black,[-.675,.34,.12],"rear","rear-caliper").rotation.x=Math.PI/2;
+ box(.09,.065,.11,M.gold,[-.675,.34,.17],"rear","rear-caliper-body");
+ box(.15,.19,.12,M.alloy,[-.12,.76,-.25],"abs","abs-modulator");
+ box(.19,.035,.15,M.frame,[-.12,.64,-.25],"abs","abs-bracket");
+ tube([-.12,.83,-.25],[.38,1.04,-.15],.009,M.black,"abs","abs-front-line");
+ tube([-.12,.72,-.25],[-.42,.5,-.15],.009,M.black,"abs","abs-rear-line");
+ ell(.675,.31,.19,.025,.025,.025,M.red,"abs","front-wheel-speed-sensor");
+ ell(-.675,.31,.19,.025,.025,.025,M.red,"abs","rear-wheel-speed-sensor");
  // Rear swingarm, chain, sprocket and shock.
  tube([-.68,.34,-.12],[-.08,.62,-.12],.045,M.frame,"rear","swingarm");tube([-.68,.34,.12],[-.08,.62,.12],.045,M.frame,"rear","swingarm");
  tube([-.18,.56,-.12],[-.43,.93,-.12],.025,M.gold,"rear","rear-shock");tube([-.18,.56,.12],[-.43,.93,.12],.025,M.gold,"rear","rear-shock");
@@ -401,21 +412,26 @@ async function buildN250Reconstruction(){
  tube([-.02,.42,-.27],[-.02,.42,-.43],.018,M.frame,"rear","footpeg");tube([-.02,.42,.27],[-.02,.42,.43],.018,M.frame,"rear","footpeg");
  // Ground reference only; no scenery.
  const floor=new T.Mesh(new T.CircleGeometry(1.65,64),new T.MeshStandardMaterial({color:0xd7d2c9,roughness:1}));floor.rotation.x=-Math.PI/2;floor.position.y=-.025;scene.add(floor);
- let selected="fuel-tank";
+ let selected="fuel-tank",activeAssembly="full",isExploded=false;
+ function setAssembly(mode){activeAssembly=mode;const visible={full:["wheels","front","body","engine","rear","abs"],engine:["engine"],frontBrake:["wheels","front","abs"],rearBrake:["wheels","rear","abs"],abs:["abs","front","rear"]}[mode]||["wheels","front","body","engine","rear","abs"];Object.entries(groups).forEach(([key,g])=>g.visible=visible.includes(key));document.querySelectorAll("[data-n250-assembly]").forEach(b=>b.classList.toggle("active",b.dataset.n250Assembly===mode));const label=$("n250-assembly-label");if(label)label.textContent=({full:"Full motorcycle",engine:"Engine assembly · illustrative",frontBrake:"Front brake assembly · illustrative",rearBrake:"Rear brake assembly · illustrative",abs:"ABS routing and modulator · illustrative"})[mode]||"Full motorcycle";}
+ function toggleExplode(){isExploded=!isExploded;groups.engine.position.set(0,isExploded?.22:0,isExploded?.1:0);groups.abs.position.set(0,isExploded?.35:0,isExploded?.32:0);groups.front.position.set(isExploded?.12:0,0,0);groups.rear.position.set(isExploded?-.12:0,0,0);const b=$("n250-explode");if(b)b.textContent=isExploded?"Assemble parts":"Explode view";}
  function selectPart(id){selected=id;meshes.forEach(o=>{const active=o.userData.part===id;o.material.emissive=active?new T.Color(0x3b2412):new T.Color(0x000000);o.material.emissiveIntensity=active?.42:0;});const label=$("n250-model-selection");if(label)label.textContent="Selected: "+id.replace(/-/g," ").toUpperCase();}
  const ray=new T.Raycaster(),pointer=new T.Vector2();
  function onPick(e){const r=renderer.domElement.getBoundingClientRect();pointer.x=((e.clientX-r.left)/r.width)*2-1;pointer.y=-((e.clientY-r.top)/r.height)*2+1;ray.setFromCamera(pointer,camera);const hit=ray.intersectObjects(meshes,false)[0];if(hit)selectPart(hit.object.userData.part);}
  renderer.domElement.addEventListener("pointerup",onPick);
  let frame;const animate=()=>{frame=requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);};animate();
  const resize=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});resize.observe(host);
- selectPart(selected);
- n250SceneApi={select:selectPart,reset(){camera.position.set(2.6,1.7,3.2);controls.target.set(0,.68,0);controls.update();},dispose(){cancelAnimationFrame(frame);resize.disconnect();renderer.domElement.removeEventListener("pointerup",onPick);renderer.dispose();controls.dispose();}};
+ selectPart(selected);setAssembly("full");
+ n250SceneApi={select:selectPart,setAssembly,toggleExplode,reset(){camera.position.set(2.6,1.7,3.2);controls.target.set(0,.68,0);controls.update();},dispose(){cancelAnimationFrame(frame);resize.disconnect();renderer.domElement.removeEventListener("pointerup",onPick);renderer.dispose();controls.dispose();}};
  return n250SceneApi;
 }
 async function initVehicleViewer(){
  const isN250=state.brand==="Bajaj"&&/Pulsar N250/i.test(state.vehicle);
  const host=$("vehicle-3d-viewer"),photo=$("vehicle-photo"),status=$("vehicle-asset-status");
  if(!host||!photo||!status)return;
+ const assemblyNav=$("n250-assembly-nav");if(assemblyNav&&!assemblyNav.dataset.bound){assemblyNav.dataset.bound="1";assemblyNav.addEventListener("click",e=>{const b=e.target.closest("[data-n250-assembly]");if(b&&n250SceneApi)n250SceneApi.setAssembly(b.dataset.n250Assembly);});}
+ const explode=$("n250-explode");if(explode&&!explode.dataset.bound){explode.dataset.bound="1";explode.addEventListener("click",()=>n250SceneApi?.toggleExplode());}
+ const reset=$("n250-reset-view");if(reset)reset.onclick=()=>n250SceneApi?.reset();
  $("full-bike-name").textContent=state.vehicle.toUpperCase();
  const model=state.vehicle.replace(state.brand+" ","");
  const photoUrl=modelImageCatalogue[model]||"";
