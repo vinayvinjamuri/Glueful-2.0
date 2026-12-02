@@ -42,7 +42,6 @@
           background:#F5F7FB!important; color:#1D1D1F!important;
         }
         body { min-width:320px; min-height:100vh; overflow-x:hidden; }
-        #glueful-splash { display:none!important; opacity:0!important; visibility:hidden!important; pointer-events:none!important; }
         #main-app { min-height:100vh; }
         #view-dashboard.active,
         #view-dashboard.glueful-single-view-visible {
@@ -116,16 +115,6 @@
     (document.head || document.documentElement).appendChild(style);
   }
 
-  function releaseLegacySplash() {
-    const style = document.createElement('style');
-    style.id = 'glueful-current-build-splash-control';
-    style.textContent = '#glueful-splash{display:none!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}';
-    (document.head || document.documentElement).appendChild(style);
-    document.getElementById('glueful-splash')?.remove();
-  }
-
-  // Remove the legacy splash synchronously; do not wait for DOMContentLoaded.
-  releaseLegacySplash();
 
   async function start() {
     installApplicationsDesktopLayout();
