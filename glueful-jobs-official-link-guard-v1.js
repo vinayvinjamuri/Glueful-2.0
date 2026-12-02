@@ -7,8 +7,8 @@
   if(window.__GLUEFUL_OFFICIAL_LINK_GUARD_V2__) return;
   window.__GLUEFUL_OFFICIAL_LINK_GUARD_V2__=true;
 
-  const SUPABASE_URL='https://xztbhheexianejsvwpva.supabase.co';
-  const SUPABASE_KEY='sb_publishable_91SKh77UlMjhwIcTimKyAg_Nbb_uVIN';
+  const SUPABASE_URL='https://egwhslmxlvinjtgnybij.supabase.co';
+  const SUPABASE_KEY='sb_publishable_sT0cKclGWoyOu1-N5mfvrw_NO9o2PA1';
   const AGG=/(adzuna\.|indeed\.|ziprecruiter\.|linkedin\.com\/jobs)/i;
   const clean=v=>String(v??'').replace(/\s+/g,' ').trim();
   const client=()=>window.supabaseClient||window.supabase?.createClient(SUPABASE_URL,SUPABASE_KEY,{auth:{persistSession:true,autoRefreshToken:true}});
