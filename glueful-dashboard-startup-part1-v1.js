@@ -543,9 +543,9 @@
 
         body.glueful-dashboard-fixed #view-dashboard .view-title {
           display:block !important;
-          width:calc(100% - 205px) !important;
-          max-width:calc(100% - 205px) !important;
-          font-size:18px !important;
+          width:calc(100% - 115px) !important;
+          max-width:calc(100% - 115px) !important;
+          font-size:16px !important;
           line-height:1.08 !important;
           letter-spacing:-0.25px !important;
           margin:0 !important;
@@ -575,7 +575,7 @@
           align-items:center !important;
           justify-content:flex-end !important;
           gap:6px !important;
-          width:151px !important;
+          width:115px !important;
           height:42px !important;
           z-index:20 !important;
         }
