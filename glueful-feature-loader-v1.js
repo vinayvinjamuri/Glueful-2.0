@@ -17,14 +17,8 @@ const GROUPS={
  gmail:['./glueful-gmail-loader-v1.js']
 };
 const DEVICE_GROUPS={
- mobile:{
-  min:0,max:767,
-  files:['./glueful-jobs-mobile-card-polish-v1.js']
- },
- tablet:{
-  min:768,max:1279,
-  files:['./glueful-applications-tablet-final-v1.js?v=1']
- }
+ mobile:{jobs:['./glueful-jobs-mobile-card-polish-v1.js']},
+ tablet:{applications:['./glueful-applications-tablet-final-v1.js?v=1']}
 };
 const loaded=Object.create(null),loading=Object.create(null),scheduled=Object.create(null);
 const deviceLoaded=Object.create(null),deviceLoading=Object.create(null);
@@ -48,14 +42,15 @@ async function loadDeviceStyles(){
   (document.head||document.documentElement).appendChild(link);
  }
 }
-async function loadDeviceGroup(device){
- const group=DEVICE_GROUPS[device];if(!group||deviceLoaded[device])return;
- if(deviceLoading[device])return deviceLoading[device];
- deviceLoading[device]=(async()=>{
-  await Promise.all(group.files.map(async src=>{try{await loadScript(src)}catch(error){console.error('[Glueful] Device feature load failed:',device,src,error)}}));
-  deviceLoaded[device]=true;
+async function loadDeviceGroup(device,route){
+ const files=DEVICE_GROUPS[device]?.[route];if(!files?.length)return;
+ const key=device+':'+route;if(deviceLoaded[key])return;
+ if(deviceLoading[key])return deviceLoading[key];
+ deviceLoading[key]=(async()=>{
+  await Promise.all(files.map(async src=>{try{await loadScript(src)}catch(error){console.error('[Glueful] Device feature load failed:',key,src,error)}}));
+  deviceLoaded[key]=true;
  })();
- return deviceLoading[device];
+ return deviceLoading[key];
 }
 async function loadGroup(name){
  if(loaded[name])return;
@@ -63,7 +58,7 @@ async function loadGroup(name){
  const files=GROUPS[name];if(!files)return;
  loading[name]=(async()=>{
   await Promise.all(files.map(async src=>{try{await loadScript(src)}catch(error){console.error('[Glueful] Feature load failed:',name,src,error)}}));
-  await loadDeviceGroup(currentDevice());
+  await loadDeviceGroup(currentDevice(),name);
   loaded[name]=true;
   const v=initialViewForGroup(name);if(v&&isActive(v))window.dispatchEvent(new CustomEvent('glueful-initial-view-ready',{detail:{group:name,view:v}}));
  })();
@@ -73,9 +68,9 @@ function scheduleGroup(name){if(loaded[name]||loading[name]||scheduled[name])ret
 function sync(){
  setDeviceMarker();
  if(isActive('view-dashboard'))scheduleGroup('dashboard');
- if(isActive('view-applications'))scheduleGroup('applications');
+ if(isActive('view-applications')){scheduleGroup('applications');void loadDeviceGroup(currentDevice(),'applications');}
  if(isActive('view-interviews'))scheduleGroup('interviews');
- if(isActive('view-jobs')||document.getElementById('jobs-view')?.closest('.active'))scheduleGroup('jobs');
+ if(isActive('view-jobs')||document.getElementById('jobs-view')?.closest('.active')){scheduleGroup('jobs');void loadDeviceGroup(currentDevice(),'jobs');}
  if(isActive('view-resumes'))scheduleGroup('resume');
  if(isActive('view-gmail'))scheduleGroup('gmail');
  const orbit=document.getElementById('glueful-orbit-v2-root');if(orbit&&(orbit.classList.contains('open')||orbit.style.display==='block'))scheduleGroup('orbit');
