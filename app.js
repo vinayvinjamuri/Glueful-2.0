@@ -89,6 +89,12 @@ function bindBrandCards(){
 }
 async function renderBrands(query=""){const host=$("mobile-brands");if(!host)return;const q=String(query||"").trim().toLowerCase();const local=brandCatalogue.filter(b=>!q||b.name.toLowerCase().includes(q)||b.country.toLowerCase().includes(q));host.innerHTML=local.map(brandCardMarkup).join("");bindBrandCards();if(q.length<2)return;const request=++brandSearchRequest;try{const response=await fetch("https://api.brandfetch.io/v2/search/"+encodeURIComponent(query.trim())+"?c="+encodeURIComponent(BRANDFETCH_CLIENT_ID),{headers:{Accept:"application/json"}});if(!response.ok)throw new Error("Brand Search HTTP "+response.status);const data=await response.json();const candidates=Array.isArray(data)?data:Array.isArray(data?.results)?data.results:Array.isArray(data?.data)?data.data:Array.isArray(data?.items)?data.items:data?[data]:[];const remote=candidates.map(x=>{const domain=cleanBrandDomain(x?.domain||x?.website||x?.url||x?.brand?.domain||"");return {name:String(x?.name||x?.brand?.name||domain||"").trim(),domain,mark:String(x?.name||domain||"?").slice(0,2).toUpperCase(),country:"Brand directory",models:[]};}).filter(x=>x.name&&x.domain);if(request!==brandSearchRequest)return;const seen=new Set(local.map(x=>x.domain));const additions=remote.filter(x=>!seen.has(x.domain)&&!local.some(y=>y.name.toLowerCase()===x.name.toLowerCase()));window.__gluefulRemoteBrands=additions;host.innerHTML=(local.concat(additions)).map(brandCardMarkup).join("")||'<p class="m-section-note">No matching manufacturer found. Try another spelling.</p>';bindBrandCards();}catch(error){console.warn("Brandfetch search unavailable",error);}}
 function renderRepairOptions(){const label=$("repair-vehicle-label");if(label)label.textContent=state.vehicle.toUpperCase();const host=$("repair-options-list");if(!host)return;host.innerHTML=repairs.map((r,i)=>`<button class="m-repair-card" ${i? "disabled":""} data-repair-choice="${i}"><span class="m-repair-symbol">${r[1]}</span><b>${r[0]}</b><small>${i?"Coming soon":"Explore assembly →"}</small></button>`).join("");host.querySelectorAll("[data-repair-choice]").forEach(b=>b.onclick=()=>{state.step=0;state.done.clear();state.selected="filter";go("workshop");});}
+const modelImageCatalogue={
+ "Pulsar NS200":"https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-188056-ns200-premium-nardo-grey-01",
+ "Pulsar N160":"https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-112496-ss-usd-split-seat-black-01",
+ "Dominar 400":"https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-147113-dominar-400-black-01",
+ "Avenger 220":"https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-141752-avenger-220-cruise-black-01"
+};
 function chooseVehicle(){
  const brand=brandCatalogue.find(b=>b.name===state.brand)||window.__gluefulRemoteBrands?.find(b=>b.name===state.brand);
  const title=$("catalogue-title"),subtitle=$("catalogue-subtitle"),host=$("vehicle-list");
@@ -102,7 +108,11 @@ function chooseVehicle(){
   const safe=String(model).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
   const vehicle=brand.name+" "+model;
   const selected=vehicle===state.vehicle;
-  return '<button class="vehicle-option model-card'+(selected?' selected':'')+'" type="button" data-model="'+safe.replace(/"/g,"&quot;")+'"><span class="model-card-index">'+String(index+1).padStart(2,"0")+'</span><span class="model-card-copy"><b>'+safe+'</b><small>'+brand.name+' · Motorcycle model</small></span><span class="model-card-arrow" aria-hidden="true">↗</span></button>';
+  const image=modelImageCatalogue[model];
+  const visual=image
+   ? '<span class="model-card-visual"><img src="'+image+'" alt="'+safe+' motorcycle" loading="lazy" onerror="this.parentElement.classList.add(\'image-unavailable\');this.remove()"></span>'
+   : '<span class="model-card-visual image-unavailable" aria-hidden="true"><span class="model-visual-placeholder"></span></span>';
+  return '<button class="vehicle-option model-card'+(selected?' selected':'')+'" type="button" data-model="'+safe.replace(/"/g,"&quot;")+'">'+visual+'<span class="model-card-copy"><b>'+safe+'</b><small>'+brand.name+'</small></span></button>';
  }).join(""):'<div class="model-empty"><b>Model catalogue not available yet</b><p>We have not added verified model entries for '+brand.name+'. Choose another manufacturer for now.</p></div>';
  host.querySelectorAll("[data-model]").forEach(button=>button.addEventListener("click",()=>{
   state.vehicle=brand.name+" "+button.dataset.model;
