@@ -6,8 +6,8 @@
   try{
     if(window.supabase && typeof window.supabase.createClient==='function' && !window.supabaseClient){
       window.supabaseClient=window.supabase.createClient(
-        'https://xztbhheexianejsvwpva.supabase.co',
-        'sb_publishable_91SKh77UlMjhwIcTimKyAg_Nbb_uVIN',
+        'https://egwhslmxlvinjtgnybij.supabase.co',
+        'sb_publishable_sT0cKclGWoyOu1-N5mfvrw_NO9o2PA1',
         {auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}}
       );
     }
