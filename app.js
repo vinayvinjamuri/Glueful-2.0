@@ -2,7 +2,7 @@ const BRANDFETCH_CLIENT_ID="1id_c53sjhZ8vJteGbe";
 const brandCatalogue=[
 {name:"AJP",mark:"A",domain:"ajpmotos.com",country:"Portugal",models:["PR7","SPR 310","SPR 240"]},
 {name:"Aprilia",mark:"A",domain:"aprilia.com",country:"Italy",models:["RS 457","RS 660","Tuono 660","Tuareg 660"]},
-{name:"Bajaj",mark:"B",domain:"bajajauto.com",country:"India",models:["Pulsar NS200","Pulsar N160","Dominar 400","Avenger 220"]},
+{name:"Bajaj",mark:"B",domain:"bajajauto.com",country:"India",models:["Pulsar N125","Pulsar N160","Pulsar N250","Pulsar NS125","Pulsar NS160","Pulsar NS200","Pulsar NS400Z","Pulsar RS200","Pulsar 125","Pulsar 150","Pulsar 180","Pulsar 220F","Dominar 250","Dominar 400","Avenger 220 Cruise","Avenger 220 Street","Platina 100","Platina 110 Drum","CT 110X","Freedom 125 NG04"]},
 {name:"Benelli",mark:"B",domain:"benelli.com",country:"Italy",models:["TRK 502","Leoncino 500","302S"]},
 {name:"Bimota",mark:"B",domain:"bimota.it",country:"Italy",models:["KB4","Tesi H2"]},
 {name:"BMW Motorrad",mark:"BMW",domain:"bmw-motorrad.com",country:"Germany",models:["G 310 R","G 310 GS","F 900 GS","R 1300 GS"]},
@@ -90,30 +90,68 @@ function bindBrandCards(){
 async function renderBrands(query=""){const host=$("mobile-brands");if(!host)return;const q=String(query||"").trim().toLowerCase();const local=brandCatalogue.filter(b=>!q||b.name.toLowerCase().includes(q)||b.country.toLowerCase().includes(q));host.innerHTML=local.map(brandCardMarkup).join("");bindBrandCards();if(q.length<2)return;const request=++brandSearchRequest;try{const response=await fetch("https://api.brandfetch.io/v2/search/"+encodeURIComponent(query.trim())+"?c="+encodeURIComponent(BRANDFETCH_CLIENT_ID),{headers:{Accept:"application/json"}});if(!response.ok)throw new Error("Brand Search HTTP "+response.status);const data=await response.json();const candidates=Array.isArray(data)?data:Array.isArray(data?.results)?data.results:Array.isArray(data?.data)?data.data:Array.isArray(data?.items)?data.items:data?[data]:[];const remote=candidates.map(x=>{const domain=cleanBrandDomain(x?.domain||x?.website||x?.url||x?.brand?.domain||"");return {name:String(x?.name||x?.brand?.name||domain||"").trim(),domain,mark:String(x?.name||domain||"?").slice(0,2).toUpperCase(),country:"Brand directory",models:[]};}).filter(x=>x.name&&x.domain);if(request!==brandSearchRequest)return;const seen=new Set(local.map(x=>x.domain));const additions=remote.filter(x=>!seen.has(x.domain)&&!local.some(y=>y.name.toLowerCase()===x.name.toLowerCase()));window.__gluefulRemoteBrands=additions;host.innerHTML=(local.concat(additions)).map(brandCardMarkup).join("")||'<p class="m-section-note">No matching manufacturer found. Try another spelling.</p>';bindBrandCards();}catch(error){console.warn("Brandfetch search unavailable",error);}}
 function renderRepairOptions(){const label=$("repair-vehicle-label");if(label)label.textContent=state.vehicle.toUpperCase();const host=$("repair-options-list");if(!host)return;host.innerHTML=repairs.map((r,i)=>`<button class="m-repair-card" ${i? "disabled":""} data-repair-choice="${i}"><span class="m-repair-symbol">${r[1]}</span><b>${r[0]}</b><small>${i?"Coming soon":"Explore assembly →"}</small></button>`).join("");host.querySelectorAll("[data-repair-choice]").forEach(b=>b.onclick=()=>{state.step=0;state.done.clear();state.selected="filter";go("workshop");});}
 const modelImageCatalogue={
- "Pulsar NS200":"https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-188056-ns200-premium-nardo-grey-01",
- "Pulsar N160":"https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-112496-ss-usd-split-seat-black-01",
- "Dominar 400":"https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-147113-dominar-400-black-01",
- "Avenger 220":"https://bau-p-001.sitecorecontenthub.cloud/api/public/content/prod-141752-avenger-220-cruise-black-01"
+ "Pulsar N125":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/pulsar-n125.webp",
+ "Pulsar N160":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/n160.webp",
+ "Pulsar N250":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/pulsar-n250.webp",
+ "Pulsar NS125":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/pulsar-ns125.webp",
+ "Pulsar NS160":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/ns160.webp",
+ "Pulsar NS200":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/ns200.webp",
+ "Pulsar NS400Z":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/pulsar-ns400z.webp",
+ "Pulsar RS200":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/pulsar-rs200.webp",
+ "Pulsar 125":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/pulsar-125.webp",
+ "Pulsar 150":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/pulsar-150.webp",
+ "Pulsar 180":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/pulsar-180/motorcycles-navigation.webp",
+ "Pulsar 220F":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/pulsar-220f.webp",
+ "Dominar 250":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/dominar-250.webp",
+ "Dominar 400":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/dominar-400.webp",
+ "Avenger 220 Cruise":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/avenger-220-cruise.webp",
+ "Avenger 220 Street":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/avenger-220-street.webp",
+ "Platina 100":"https://cdn.bajajauto.com/-/media/assets/bajajauto/360degreeimages/bikes/platina-2026/platina-100/others/platina-white-bars-background-p100.webp",
+ "Platina 110 Drum":"https://cdn.bajajauto.com/-/media/assets/bajajauto/360degreeimages/bikes/platina-2026/platina-110/other/platina-white-bars-background-p110.webp",
+ "CT 110X":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/ct-110x.webp",
+ "Freedom 125 NG04":"https://cdn.bajajauto.com/-/media/assets/bajajauto/bikes/web-header-navigator-images/freedom-125-ng04-drum-led.webp"
+};
+const modelFamilies={
+ "Pulsar N Series":["Pulsar N125","Pulsar N160","Pulsar N250"],
+ "Pulsar NS Series":["Pulsar NS125","Pulsar NS160","Pulsar NS200","Pulsar NS400Z"],
+ "Pulsar RS Series":["Pulsar RS200"],
+ "Pulsar Classic Series":["Pulsar 125","Pulsar 150","Pulsar 180","Pulsar 220F"],
+ "Dominar":["Dominar 250","Dominar 400"],
+ "Avenger":["Avenger 220 Cruise","Avenger 220 Street"],
+ "Platina":["Platina 100","Platina 110 Drum"],
+ "CT":["CT 110X"],
+ "Freedom":["Freedom 125 NG04"]
 };
 function chooseVehicle(){
  const brand=brandCatalogue.find(b=>b.name===state.brand)||window.__gluefulRemoteBrands?.find(b=>b.name===state.brand);
  const title=$("catalogue-title"),subtitle=$("catalogue-subtitle"),host=$("vehicle-list");
  if(!brand||!host)return;
  title.textContent=brand.name+" motorcycles";
- subtitle.textContent=brand.models?.length
-  ? "Choose a model to continue. Year and variant must be confirmed before using repair instructions."
-  : "This manufacturer is listed, but its motorcycle model catalogue has not been added yet.";
+ subtitle.textContent=brand.name==="Bajaj"
+  ? "Browse the Bajaj range by family. Select your motorcycle; year and variant must be confirmed before repair instructions."
+  : brand.models?.length
+   ? "Choose a model to continue. Year and variant must be confirmed before using repair instructions."
+   : "This manufacturer is listed, but its motorcycle model catalogue has not been added yet.";
  const models=Array.isArray(brand.models)?brand.models:[];
- host.innerHTML=models.length?models.map((model,index)=>{
-  const safe=String(model).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
-  const vehicle=brand.name+" "+model;
-  const selected=vehicle===state.vehicle;
-  const image=modelImageCatalogue[model];
-  const visual=image
-   ? '<span class="model-card-visual"><img src="'+image+'" alt="'+safe+' motorcycle" loading="lazy" onerror="this.parentElement.classList.add(\'image-unavailable\');this.remove()"></span>'
-   : '<span class="model-card-visual image-unavailable" aria-hidden="true"><span class="model-visual-placeholder"></span></span>';
-  return '<button class="vehicle-option model-card'+(selected?' selected':'')+'" type="button" data-model="'+safe.replace(/"/g,"&quot;")+'">'+visual+'<span class="model-card-copy"><b>'+safe+'</b><small>'+brand.name+'</small></span></button>';
- }).join(""):'<div class="model-empty"><b>Model catalogue not available yet</b><p>We have not added verified model entries for '+brand.name+'. Choose another manufacturer for now.</p></div>';
+ if(brand.name==="Bajaj"){
+  host.innerHTML=Object.entries(modelFamilies).map(([family,names])=>{
+   const cards=names.filter(model=>models.includes(model)).map(model=>{
+    const safe=String(model).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+    const image=modelImageCatalogue[model];
+    const visual=image
+     ? '<span class="model-card-visual"><img src="'+image+'" alt="'+safe+' motorcycle" loading="lazy" onerror="this.parentElement.classList.add(\'image-unavailable\');this.remove()"></span>'
+     : '<span class="model-card-visual image-unavailable" aria-hidden="true"><span class="model-visual-placeholder"></span></span>';
+    return '<button class="vehicle-option model-card" type="button" data-model="'+safe.replace(/"/g,"&quot;")+'">'+visual+'<span class="model-card-copy"><b>'+safe+'</b><small>Bajaj</small></span></button>';
+   }).join("");
+   return cards?'<h3 class="model-family-heading">'+family+'</h3>'+cards:"";
+  }).join("");
+ }else{
+  host.innerHTML=models.length?models.map(model=>{
+   const safe=String(model).replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
+   const visual='<span class="model-card-visual image-unavailable" aria-hidden="true"><span class="model-visual-placeholder"></span></span>';
+   return '<button class="vehicle-option model-card" type="button" data-model="'+safe.replace(/"/g,"&quot;")+'">'+visual+'<span class="model-card-copy"><b>'+safe+'</b><small>'+brand.name+'</small></span></button>';
+  }).join(""):'<div class="model-empty"><b>Model catalogue not available yet</b><p>We have not added verified model entries for '+brand.name+'. Choose another manufacturer for now.</p></div>';
+ }
  host.querySelectorAll("[data-model]").forEach(button=>button.addEventListener("click",()=>{
   state.vehicle=brand.name+" "+button.dataset.model;
   state.brand=brand.name;
@@ -122,7 +160,6 @@ function chooseVehicle(){
   go("repair-options");
  }));
 }
-
 function select(id){state.selected=id;renderParts();api?.select(id);$("selected-caption").textContent="Selected: "+(parts.find(p=>p[0]===id)?.[1]||id);}
 function renderParts(){$("parts").innerHTML=parts.map(p=>'<button class="part '+(state.selected===p[0]?"active":"")+'" data-part="'+p[0]+'"><i>'+ (p[0].startsWith("screw")?"⊙":"◇")+'</i><b>'+p[1]+'</b></button>').join("");document.querySelectorAll("[data-part]").forEach(b=>b.onclick=()=>select(b.dataset.part));const p=parts.find(p=>p[0]===state.selected)||parts[1];$("part-name").textContent=p[1];$("part-desc").textContent=p[3];$("part-count").textContent=parts.length+" PARTS";}
 function initWorkshop(){$("vehicle-label").textContent=state.vehicle.toUpperCase();renderParts();if(api)api.explode(true);else create3d();}
