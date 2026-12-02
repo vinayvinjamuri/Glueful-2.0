@@ -16,3 +16,13 @@
 #vehicle-viewer #vehicle-3d-viewer{background:#e9e5dc;touch-action:pan-y}.n250-model-tools{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0;font-size:10px;color:var(--muted);letter-spacing:.07em}.n250-model-tools button{border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--text);padding:9px 13px;font-size:10px}.n250-model-note{font-size:10px;line-height:1.55;color:var(--muted);margin:0 0 18px}
 
 .n250-assembly-nav{display:flex;gap:7px;overflow-x:auto;padding:4px 0 10px;scrollbar-width:thin}.n250-assembly-nav button{flex:0 0 auto;border:1px solid var(--line);border-radius:20px;background:var(--panel);color:var(--text);padding:9px 13px;font-size:10px}.n250-assembly-nav button.active{background:#273d4b;color:#fff;border-color:#a27b4e}.n250-assembly-label{font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:2px 0 12px}.n250-model-tools{flex-wrap:wrap}
+
+/* Minimal CAD-only workspace */
+body.cad-mode{overflow:hidden;background:#f1f0ec}body.cad-mode .shell{max-width:none;margin:0;padding:0}body.cad-mode header{display:none}body.cad-mode main{padding:0;margin:0}
+#vehicle-viewer.cad-screen{display:none;padding:0;margin:0;height:100dvh;min-height:100vh;overflow:hidden}#vehicle-viewer.cad-screen.active{display:block}
+#vehicle-viewer .cad-stage{position:relative;width:100%;height:100dvh;min-height:100vh;background:#f1f0ec;overflow:hidden}
+#vehicle-viewer #vehicle-3d-viewer{position:absolute;inset:0;width:100%;height:100%}#vehicle-viewer #vehicle-3d-viewer canvas{display:block;width:100%;height:100%;touch-action:none}
+#vehicle-viewer .cad-tools{position:absolute;z-index:4;top:18px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 28px));display:flex;gap:8px;align-items:center}
+#vehicle-viewer #cad-search{height:46px;flex:1;min-width:0;border:1px solid #d9d9d4;border-radius:12px;background:#ffffffed;padding:0 16px;color:#202a30;box-shadow:0 5px 24px #1d283012;font:13px inherit;outline:none}
+#vehicle-viewer .cad-actions{display:flex;gap:6px}#vehicle-viewer .cad-actions button{height:44px;padding:0 12px;border:1px solid #d9d9d4;border-radius:10px;background:#ffffffed;color:#24313a;font-size:11px}
+#vehicle-viewer #vehicle-asset-status{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);max-width:90%;text-align:center;color:#4e5960;font-size:12px;letter-spacing:.04em}
