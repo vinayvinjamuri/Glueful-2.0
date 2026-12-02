@@ -41,6 +41,8 @@ function mobileSkip(name,src){
  const file=src.split('/').pop().split('?')[0];
  const skip={
   dashboard:new Set([
+   'glueful-dashboard-fixed-v1.js','glueful-dashboard-approved-v1.js',
+   'glueful-dashboard-apple-layout-v1.js',
    'glueful-dashboard-reference-step1-v1.js','glueful-dashboard-reference-step2-v1.js',
    'glueful-dashboard-reference-step3-v1.js','glueful-dashboard-reference-step4-v1.js',
    'glueful-dashboard-reference-step5-v1.js','glueful-dashboard-reference-step6-v1.js',
