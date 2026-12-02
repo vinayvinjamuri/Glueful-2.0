@@ -213,7 +213,7 @@
     font-size:16px!important; /* Prevents iOS focus zoom. */
   }
   button,[role="button"],a,summary,
-  input[type="checkbox"],input[type="radio]{
+  input[type="checkbox"],input[type="radio"]{
     touch-action:manipulation;
   }
   button,[role="button"],summary{
