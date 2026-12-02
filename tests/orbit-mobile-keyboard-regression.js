@@ -57,5 +57,5 @@ const context = {
   document, MutationObserver, console, setTimeout, clearTimeout
 };
 vm.runInNewContext(orbitSource, context, { filename: "glueful-orbit-ui-v16.js" });
-assert.equal(styles.length, 1, "v16 should install one style block");
+assert.equal(styles.length, 2, "v16 should install viewport and layout style blocks");
 console.log("Orbit mobile IME + career engine regression: PASS");
