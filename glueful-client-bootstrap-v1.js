@@ -9,7 +9,7 @@
 
   /* One deployment id for the entire browser session. Change this on every
    * source deployment so the browser can never reuse an older Glueful asset. */
-  var BUILD_ID='20261202-no-blocking-gate4';
+  var BUILD_ID='20261202-device-isolation-v1';
   window.__GLUEFUL_BUILD_ID__=BUILD_ID;
 
   (function installStartupRuntimeGuard(){
