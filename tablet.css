@@ -36,3 +36,7 @@
 #vehicles .model-empty{grid-column:1/-1;padding:22px;border:1px solid var(--line,#ded8ce);background:var(--panel,#fffdfa);border-radius:8px}
 #vehicles .model-empty b{font-size:16px}
 #vehicles .model-empty p{font-size:12px;line-height:1.6;color:#77766f;margin:8px 0 0}
+
+/* Navigation state controls visibility on tablet too. */
+#mobile-home:not(.active){display:none!important}
+#mobile-home.active{display:block!important}
