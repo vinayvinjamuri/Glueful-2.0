@@ -1,6 +1,17 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+<script>
+(function(){
+ const root=document.documentElement;root.dataset.gluefulShellPending="1";
+ try{const saved=JSON.parse(localStorage.getItem("sb-egwhslmxlvinjtgnybij-auth-token")||"null");const session=saved?.currentSession||saved;if(session?.access_token)root.dataset.gluefulSession="1";}
+ catch(error){console.warn("[Glueful] Could not inspect persisted session:",error);}
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+
 <style id="glueful-dashboard-apple-style-v1">
       :root{
         --gf-a-bg:#f5f5f7;
@@ -265,13 +276,13 @@
     
 </style>
 
-  <script src="./glueful-client-bootstrap-v1.js?v=223&build=20261202-mobile-firstpaint-v1"></script>
+  <script defer src="./glueful-client-bootstrap-v1.js?v=224&build=20261202-mobile-firstpaint-v1"></script>
 
   <!-- =====================================================
        SUPABASE
   ====================================================== -->
 
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script async id="glueful-supabase-sdk" src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <script>
     const SUPABASE_URL =
@@ -280,23 +291,42 @@
     const SUPABASE_KEY =
       "sb_publishable_sT0cKclGWoyOu1-N5mfvrw_NO9o2PA1";
 
-    const supabaseClient =
-      window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY,
-        {
-          auth: {
-            persistSession: true,
-            autoRefreshToken: true,
-            detectSessionInUrl: true
-          }
-        }
-      );
+    let supabaseClient = null;
 
-    // Dashboard feature modules use the shared client through window.
-    // Keep the lexical binding for existing inline app code and expose the
-    // same instance for the independently loaded dashboard modules.
-    window.supabaseClient = supabaseClient;
+    // The SDK loads asynchronously so the saved-session shell can paint first.
+    window.gluefulSupabaseReady = new Promise((resolve, reject) => {
+      const sdk = document.getElementById("glueful-supabase-sdk");
+      const initialize = () => {
+        try {
+          if (!window.supabase?.createClient) {
+            throw new Error("Supabase SDK loaded without createClient.");
+          }
+          supabaseClient = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_KEY,
+            {
+              auth: {
+                persistSession: true,
+                autoRefreshToken: true,
+                detectSessionInUrl: true
+              }
+            }
+          );
+          window.supabaseClient = supabaseClient;
+          resolve(supabaseClient);
+        } catch (error) {
+          reject(error);
+        }
+      };
+
+      if (window.supabase?.createClient) initialize();
+      else if (sdk) {
+        sdk.addEventListener("load", initialize, { once: true });
+        sdk.addEventListener("error", () => reject(new Error("Unable to load the Supabase SDK.")), { once: true });
+      } else {
+        reject(new Error("Supabase SDK script element is missing."));
+      }
+    });
 
     /*
      * SUPABASE JOB LISTINGS CONNECTION TEST
@@ -393,13 +423,7 @@
  };
 })();
 </script>
-<script>
-(function(){
- const root=document.documentElement;root.dataset.gluefulShellPending="1";
- try{const saved=JSON.parse(localStorage.getItem("sb-egwhslmxlvinjtgnybij-auth-token")||"null");const session=saved?.currentSession||saved;if(session?.access_token)root.dataset.gluefulSession="1";}
- catch(error){console.warn("[Glueful] Could not inspect persisted session:",error);}
-})();
-</script>
+
 
   <!-- =====================================================
        GLUEFUL CHROME EXTENSION AUTH BRIDGE
@@ -721,13 +745,7 @@
 
   <style>
 
-    @import url(
-      'https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap'
-    );
-
-
-
-    /* GLUEFUL PREMIUM BRAND MARK */
+/* GLUEFUL PREMIUM BRAND MARK */
     .glueful-brand-image{
       width:100%;
       height:100%;
@@ -19277,6 +19295,8 @@ await loadThemePreference(data.session.user);
 
       try {
 
+        await window.gluefulSupabaseReady;
+
         const {
           data,
           error
@@ -19332,7 +19352,8 @@ await showMainApp(
        AUTH STATE
     ====================================================== */
 
-    supabaseClient.auth.onAuthStateChange(
+    window.gluefulSupabaseReady.then(client => {
+      client.auth.onAuthStateChange(
       (
         event,
         session
@@ -19352,7 +19373,10 @@ loadThemePreference(session.user);
         }
 
       }
-    );
+      );
+    }).catch(error => {
+      console.error("[Glueful] Supabase auth listener unavailable:", error);
+    });
 
 
     /* =====================================================
