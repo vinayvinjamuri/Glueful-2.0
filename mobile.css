@@ -113,3 +113,31 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 .m-brand-logo img{max-width:43px;max-height:36px;width:auto;height:auto;object-fit:contain}
 .m-brand-fallback{width:32px;height:32px;border:1px solid #c9c0b3;border-radius:50%;place-items:center;font-family:Georgia,serif;font-size:13px;color:#8c704f}
 .m-brand-meta{max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* Updated mobile journey: manufacturer → model → repair → full-screen assembly */
+#repair-options.active{display:block}
+#repair-options{padding-top:25px;min-height:80vh;background:#f5f2ec}
+#repair-options h1{font-family:Georgia,serif;font-size:36px;line-height:1.08;font-weight:500;letter-spacing:-1px;color:#25292a}
+#repair-options .eyebrow{color:#9a7a55}
+#repair-options .m-repair-grid{margin-top:24px}
+#mobile-home .m-repair-section,#mobile-home .m-selected-panel{display:none!important}
+#vehicles.active{display:block}
+#workshop.active{display:block;position:fixed;inset:0;z-index:30;min-height:100dvh;height:100dvh;width:100vw;max-width:none;margin:0;padding:calc(env(safe-area-inset-top) + 12px) 0 calc(env(safe-area-inset-bottom) + 10px);overflow:hidden;background:#111b25;color:#f5f0e7}
+#workshop .screen-top{padding:0 16px 8px}
+#workshop .screen-top .back{color:#e6d9c6}
+#workshop .tag,#workshop .eyebrow{color:#bca27d}
+#workshop .work-title{margin:6px 16px 10px}
+#workshop .work-title h1{font-size:24px;color:#fff}
+#workshop .work-title .intro{margin:4px 0 0;color:#b4c0c9}
+#workshop .round{color:#fff;background:#263746;border-color:#526170}
+#workshop .viewer-card{position:absolute;inset:145px 0 0;border:0;border-radius:0;background:#101b25;display:flex;flex-direction:column}
+#workshop .viewer-head{padding:12px 16px;color:#d4c5ad}
+#workshop #viewer{height:auto;flex:1;min-height:0;touch-action:none}
+#workshop .viewer-actions{padding:10px 12px calc(env(safe-area-inset-bottom) + 12px);justify-content:center;gap:8px}
+#workshop .viewer-actions button{height:42px;font-size:10px;flex:1}
+#workshop .viewer-foot{padding:10px 14px;border-top:1px solid #ffffff20;color:#fff}
+#workshop .viewer-foot span{color:#fff}
+#workshop .viewer-foot small{color:#aebac4}
+#workshop>.section-head,#workshop>.parts,#workshop>.selected,#workshop>.wide{display:none!important}
+#workshop #fallback{color:#fff}
+#repair-options .back{margin-bottom:18px}
