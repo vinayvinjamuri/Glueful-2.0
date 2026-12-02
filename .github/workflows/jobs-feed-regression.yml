@@ -106,8 +106,8 @@ jobs:
           set -e
           owner_count="$(grep -RIl --include='*.js' '__GLUEFUL_QUICK_ACTIONS_PLUGINS_V2__' . | wc -l | tr -d ' ')"
           test "$owner_count" -eq 1
-          grep -q "single authoritative owner" glueful-mobile-update-guard-v1.js
-          grep -q "Quick Actions / Plug-ins are intentionally NOT implemented here" glueful-mobile-update-guard-v1.js
+          grep -q "__GLUEFUL_MOBILE_UPDATE_GUARD_V5__" glueful-mobile-update-guard-v1.js
+          ! grep -q "__GLUEFUL_QUICK_ACTIONS_PLUGINS_V2__" glueful-mobile-update-guard-v1.js
           ! grep -q "__GLUEFUL_QUICK_ACTIONS_PLUGINS_V1__" glueful-plugins-nav-v1.js
       - name: Service worker authoritative runtime
         run: |
