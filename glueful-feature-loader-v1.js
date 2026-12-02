@@ -32,7 +32,9 @@ async function loadDeviceStyles(){
     const key='glueful-device-style-'+item.href.split('/').pop();
     if(document.getElementById(key))continue;
     const link=document.createElement('link');link.id=key;link.rel='stylesheet';link.href=item.href+'?glueful_build='+encodeURIComponent(BUILD_ID);link.media=item.media;
+    const ready=new Promise(resolve=>{link.onload=resolve;link.onerror=resolve;});
     (document.head||document.documentElement).appendChild(link);
+    await ready;
   }
 }
 function mobileMode(){return window.matchMedia&&window.matchMedia('(max-width:767px)').matches}
@@ -41,7 +43,8 @@ function mobileSkip(name,src){
  const file=src.split('/').pop().split('?')[0];
  const skip={
   dashboard:new Set([
-   'glueful-dashboard-fixed-v1.js','glueful-dashboard-approved-v1.js',
+   'glueful-dashboard-fixed-v1.js','glueful-dashboard-header-fix-v1.js',
+   'glueful-dashboard-hamburger-v2.js','glueful-dashboard-approved-v1.js',
    'glueful-dashboard-apple-layout-v1.js',
    'glueful-dashboard-reference-step1-v1.js','glueful-dashboard-reference-step2-v1.js',
    'glueful-dashboard-reference-step3-v1.js','glueful-dashboard-reference-step4-v1.js',
@@ -58,7 +61,7 @@ function mobileSkip(name,src){
 }
  return !!skip[name]?.has(file);
 }
-async function loadGroup(name){if(loaded[name])return;if(loading[name])return loading[name];const files=GROUPS[name];if(!files)return;loading[name]=(async()=>{for(const src of files){if(mobileSkip(name,src))continue;await yieldToBrowser();try{await loadScript(src)}catch(error){console.error('[Glueful] Feature load failed:',name,src,error)}}await loadDeviceStyles();loaded[name]=true;const v=initialViewForGroup(name);if(v&&isActive(v))window.dispatchEvent(new CustomEvent('glueful-initial-view-ready',{detail:{group:name,view:v}}))})();return loading[name]}
+async function loadGroup(name){if(loaded[name])return;if(loading[name])return loading[name];const files=GROUPS[name];if(!files)return;loading[name]=(async()=>{await loadDeviceStyles();for(const src of files){if(mobileSkip(name,src))continue;await yieldToBrowser();try{await loadScript(src)}catch(error){console.error('[Glueful] Feature load failed:',name,src,error)}}loaded[name]=true;const v=initialViewForGroup(name);if(v&&isActive(v))window.dispatchEvent(new CustomEvent('glueful-initial-view-ready',{detail:{group:name,view:v}}))})();return loading[name]}
 function scheduleGroup(name){if(loaded[name]||loading[name]||scheduled[name])return;scheduled[name]=true;const run=()=>{scheduled[name]=false;void loadGroup(name)};if(typeof requestAnimationFrame==='function')requestAnimationFrame(()=>setTimeout(run,0));else setTimeout(run,0)}
 function sync(){if(isActive('view-dashboard'))scheduleGroup('dashboard');if(isActive('view-applications'))scheduleGroup('applications');if(isActive('view-interviews'))scheduleGroup('interviews');if(isActive('view-jobs')||document.getElementById('jobs-view')?.closest('.active'))scheduleGroup('jobs');if(isActive('view-resumes'))scheduleGroup('resume');if(isActive('view-gmail'))scheduleGroup('gmail');const orbit=document.getElementById('glueful-orbit-v2-root');if(orbit&&(orbit.classList.contains('open')||orbit.style.display==='block'))scheduleGroup('orbit')}
 window.gluefulLoadFeature=loadGroup;window.gluefulFeatureLoader={sync,loaded,groups:Object.keys(GROUPS),buildId:BUILD_ID};
