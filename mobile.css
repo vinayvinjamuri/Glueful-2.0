@@ -224,3 +224,6 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 #vehicles .model-empty b{font-size:16px}
 #vehicles .model-empty p{font-size:12px;line-height:1.6;color:#77766f;margin:8px 0 0}
 @media(max-width:420px){#vehicles .vehicle-list{grid-template-columns:1fr;gap:9px}#vehicles .model-card{min-height:84px;padding:13px}#vehicles .model-card-copy b{font-size:16px}}
+/* Navigation state controls visibility; never pin the landing screen above sub-screens. */
+#mobile-home:not(.active){display:none!important}
+#mobile-home.active{display:block!important}
