@@ -1,39 +1,93 @@
-/* Glueful mobile UI v0 — clean rebuild foundation.
-   This file intentionally contains no legacy dashboard or feature layouts.
-   Add new mobile screen designs here, one screen at a time. */
+/* Glueful — phone UI
+ * All phone-only presentation lives in this file.
+ * Shared data, auth, navigation and feature actions remain in their existing modules.
+ * Do not append one-off overrides: edit the owning screen section below.
+ */
 @media (max-width:767px){
   :root{
     --gf-mobile-gutter:16px;
-    --gf-mobile-radius:16px;
+    --gf-mobile-radius:18px;
     --gf-mobile-tap:44px;
+    --gf-mobile-bg:#f5f6fa;
+    --gf-mobile-surface:#fff;
+    --gf-mobile-ink:#171923;
+    --gf-mobile-muted:#737887;
+    --gf-mobile-line:#e8eaf0;
+    --gf-mobile-accent:#5b6df8;
+    --gf-mobile-shadow:0 5px 18px rgba(24,32,56,.055);
   }
-  html,body{
-    width:100%;
-    max-width:100%;
-    min-width:320px;
-    overflow-x:hidden;
-    -webkit-text-size-adjust:100%;
-  }
-  body{overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
+  html,body{width:100%;max-width:100%;min-width:320px;overflow-x:hidden;-webkit-text-size-adjust:100%}
+  body{background:var(--gf-mobile-bg);color:var(--gf-mobile-ink);overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent}
   *,*::before,*::after{box-sizing:border-box}
-  img,svg,video,canvas{max-width:100%;height:auto}
+  img,svg,video,canvas{max-width:100%}
   button,a,[role="button"],input,select,textarea{touch-action:manipulation}
   input,select,textarea{font-size:16px;max-width:100%}
   button,[role="button"]{min-height:var(--gf-mobile-tap)}
-  :focus-visible{outline:2px solid #5578ff;outline-offset:2px}
+  :focus-visible{outline:2px solid var(--gf-mobile-accent);outline-offset:2px}
   #main-app{width:100%;max-width:100%;min-width:0;overflow-x:hidden}
-  #view-dashboard,#view-applications,#view-interviews,#view-jobs,
-  #view-profile,#view-saved-jobs,#view-settings,#view-resume,#view-resumes,
-  #view-add-application,#view-gmail{
-    width:100%;max-width:100%;min-width:0;min-height:100dvh;
-    margin:0;transform:none;box-sizing:border-box;
+  .app-view{
+    position:relative!important;inset:auto!important;transform:none!important;
+    width:100%!important;max-width:100%!important;min-width:0!important;
+    min-height:100dvh;height:auto!important;margin:0!important;
+    padding:calc(env(safe-area-inset-top) + 16px) var(--gf-mobile-gutter) calc(104px + env(safe-area-inset-bottom))!important;
+    overflow:visible!important;
   }
+  .app-view:not(.active){display:none!important}
+  .view-header{
+    position:relative!important;inset:auto!important;transform:none!important;
+    display:flex!important;align-items:center!important;justify-content:space-between!important;
+    flex-wrap:wrap!important;gap:12px!important;width:100%!important;height:auto!important;
+    min-height:0!important;margin:0 0 18px!important;padding:0!important;overflow:visible!important;
+  }
+  .view-header>div{flex:1 1 100%;min-width:0}
+  .view-title{margin:0!important;font-size:27px!important;line-height:1.12!important;letter-spacing:-.7px!important;overflow-wrap:anywhere}
+  .view-subtitle{margin:5px 0 0!important;color:var(--gf-mobile-muted)!important;font-size:13px!important;line-height:1.4!important}
+  .view-header>.primary-btn{width:auto!important;max-width:100%;min-height:44px!important;margin:0!important;border-radius:13px!important}
+  .card,.stat-card,.ingestion-monitor-card,.heat-card,#dashboard-interviews>*{
+    width:100%;max-width:100%;min-width:0;margin:0 0 12px!important;
+    border:1px solid var(--gf-mobile-line)!important;border-radius:var(--gf-mobile-radius)!important;
+    background:var(--gf-mobile-surface)!important;box-shadow:var(--gf-mobile-shadow)!important;
+  }
+  /* Dashboard */
+  #view-dashboard{display:flex;flex-direction:column;gap:12px}
+  #view-dashboard .stats-grid,#view-dashboard .stat-grid{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;
+    gap:10px!important;width:100%!important;margin:0!important;
+  }
+  #view-dashboard .stats-grid>*{min-width:0!important;width:100%!important;margin:0!important;padding:14px!important;border-radius:16px!important}
+  #view-dashboard #ingestion-monitor{order:4;padding:15px!important}
+  #view-dashboard .ingestion-monitor-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+  #view-dashboard .ingestion-progress-grid,#view-dashboard .ingestion-metrics-grid{
+    display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:9px!important
+  }
+  #view-dashboard .ingestion-progress-item,#view-dashboard .ingestion-metric{min-width:0;padding:10px!important;border-radius:12px;background:#f7f8fc}
+  #view-dashboard .heat-card{order:3;padding:15px!important;overflow:hidden}
+  #view-dashboard .heat-scroll{width:100%;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain}
+  #view-dashboard .heat-weekdays,#view-dashboard .heatmap{min-width:0}
+  #view-dashboard .heatmap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  #view-dashboard .section-title{margin:8px 0 2px;font-size:17px;font-weight:700}
+  #view-dashboard #dashboard-interviews{width:100%;min-width:0}
+  /* Applications and interviews */
+  #view-applications,#view-interviews{display:flex;flex-direction:column;gap:12px}
+  #view-applications .search-row{width:100%;margin:0}
+  #view-applications .search-row input{width:100%;min-height:46px;border-radius:13px}
+  #view-applications .pill-row{display:flex;gap:8px;max-width:100%;overflow-x:auto;padding:2px 0 8px;white-space:nowrap}
+  #view-applications #application-list,#view-interviews .dashboard-list{display:flex;flex-direction:column;gap:10px;width:100%;min-width:0}
+  #view-applications #application-list>*,
+  #view-interviews .dashboard-list>*{width:100%!important;max-width:100%!important;min-width:0!important;margin:0!important}
+  /* Persistent bottom navigation */
   .bottom-nav{
-    padding-bottom:env(safe-area-inset-bottom);
+    position:fixed!important;left:0!important;right:0!important;bottom:0!important;z-index:10000!important;
+    width:100%!important;max-width:100%!important;min-height:62px!important;
+    padding:7px 8px calc(7px + env(safe-area-inset-bottom))!important;
+    box-sizing:border-box!important;background:rgba(255,255,255,.96)!important;
+    border-top:1px solid var(--gf-mobile-line)!important;backdrop-filter:blur(18px);
   }
 }
 @media (max-width:380px){
   :root{--gf-mobile-gutter:12px}
+  .view-title{font-size:24px!important}
+  #view-dashboard .ingestion-progress-grid,#view-dashboard .ingestion-metrics-grid{grid-template-columns:minmax(0,1fr)!important}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
