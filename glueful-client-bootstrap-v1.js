@@ -9,7 +9,7 @@
 
   /* One deployment id for the entire browser session. Change this on every
    * source deployment so the browser can never reuse an older Glueful asset. */
-  var BUILD_ID='20261202-mobile-dashboard-viewport-fix2';
+  var BUILD_ID='20261202-mobile-dashboard-title-fix3';
   window.__GLUEFUL_BUILD_ID__=BUILD_ID;
 
   (function installStartupRuntimeGuard(){
