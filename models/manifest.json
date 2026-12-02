@@ -1,0 +1,8 @@
+{
+  "schemaVersion": 1,
+  "format": "glb",
+  "repair": "air-filter",
+  "slugRule": "lowercase selected motorcycle name; replace non-alphanumeric runs with hyphens",
+  "assets": [],
+  "note": "No OEM CAD assets are bundled yet. Add a sourced, variant-specific GLB at models/<vehicle-slug>/air-filter.glb."
+}
