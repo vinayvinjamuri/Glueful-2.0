@@ -338,3 +338,6 @@ nav button{color:#b9b7b1;border-radius:2px}nav button.active{background:#45494a;
 .part-search{margin:0 0 12px}
 .part-search input{font-size:12px}
 @media(max-width:760px){#vehicles .catalogue-tools{margin:14px 0 8px}#vehicles .vehicle-family-filters{margin-right:-16px;padding-right:16px}#vehicles .family-chip{font-size:10px;padding:8px 11px}}
+
+/* Car / motorcycle dashboard switch */
+@media(max-width:760px){#mobile-home .m-vehicle-type{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0 12px;padding:5px;border:1px solid #e0e4e7;border-radius:13px;background:#fff}#mobile-home .m-vehicle-type button{min-height:43px;border:0;border-radius:9px;background:transparent;color:#6d7882;font-size:12px;font-weight:750}#mobile-home .m-vehicle-type button.active{background:#253746;color:#fff;box-shadow:0 3px 9px #1d2a3520}}
