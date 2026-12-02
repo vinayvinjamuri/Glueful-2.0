@@ -17,6 +17,46 @@
   ];
   const loaded = new Map();
 
+  // Phone first-paint: request the mobile stylesheet while the HTML parser is
+  // still in <head>, rather than waiting for DOMContentLoaded. This is scoped
+  // to phones and leaves tablet/desktop styling untouched.
+  (function primeMobileStylesheet() {
+    const width = window.innerWidth || document.documentElement.clientWidth || 0;
+    if (width > 767 || document.getElementById('glueful-current-mobile-css')) return;
+    const link = document.createElement('link');
+    link.id = 'glueful-current-mobile-css';
+    link.rel = 'stylesheet';
+    link.media = '(max-width:767px)';
+    link.href = './styles/mobile.css?glueful_build=' + encodeURIComponent(BUILD_ID);
+    (document.head || document.documentElement).appendChild(link);
+  })();
+
+  // Establish the dashboard's base paint before any asynchronous module work.
+  (function installMobileFirstPaint() {
+    const style = document.createElement('style');
+    style.id = 'glueful-mobile-first-paint';
+    style.textContent = `
+      @media (max-width:767px) {
+        html, body { background:#070A10!important; color:#F5F7FB; }
+        body { min-width:320px; min-height:100vh; overflow-x:hidden; }
+        #main-app { min-height:100vh; }
+        #view-dashboard.active,
+        #view-dashboard.glueful-single-view-visible {
+          display:block!important; width:100%!important; max-width:100vw!important;
+          min-width:0!important; min-height:100vh!important; box-sizing:border-box!important;
+          overflow-x:hidden!important;
+        }
+        #view-dashboard .view-header { min-width:0; max-width:100%; }
+        #view-dashboard .stat-grid,
+        #view-dashboard .stats-grid,
+        #view-dashboard #glueful-reference-stats-v1 {
+          display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px;
+        }
+      }
+    `;
+    (document.head || document.documentElement).appendChild(style);
+  })();
+
   function withBuild(url) {
     return url + (url.includes('?') ? '&' : '?') + 'glueful_build=' + encodeURIComponent(BUILD_ID);
   }
