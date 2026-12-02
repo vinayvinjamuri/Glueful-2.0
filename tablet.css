@@ -61,4 +61,4 @@
 #vehicles .vehicle-option::before{display:none!important;content:none!important;background:none!important}
 
 /* Increase the visible motorcycle artwork by 35% without enlarging the grid tiles. */
-#vehicles .model-card-visual img{transform:scale(1.35);transform-origin:center}
+#vehicles .model-card-visual img{transform:scale(1.755);transform-origin:center}
