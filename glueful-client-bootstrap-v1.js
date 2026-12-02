@@ -1,7 +1,7 @@
 /* Glueful Client Bootstrap — Current Build 2026-12-02 */
 (function () {
   'use strict';
-  const BUILD_ID = '20261202-mobile-css-single-load-04';
+  const BUILD_ID = '20261202-mobile-firstpaint-v1';
   if (window.__GLUEFUL_CLIENT_BOOTSTRAP_BUILD__ === BUILD_ID) return;
   window.__GLUEFUL_CLIENT_BOOTSTRAP_BUILD__ = BUILD_ID;
   window.__GLUEFUL_BUILD_ID__ = BUILD_ID;
