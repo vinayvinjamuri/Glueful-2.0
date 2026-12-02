@@ -88,10 +88,7 @@
     installEntryGuard();
     /* Gmail is critical for the Connected Services entry, so load it immediately. */
     load('./glueful-gmail-integration-v1.js?v=13');
-    load('./glueful-dashboard-fixed-v1.js?v=8');
-    load('./glueful-dashboard-header-fix-v1.js?v=5');
-    load('./glueful-dashboard-hamburger-v2.js?v=5');
-    load('./glueful-dashboard-approved-v1.js?v=3');
+    /* Dashboard UI is loaded once by the bundled dashboard feature group. */
     load('./glueful-orbit-bootstrap-v1.js?v=2',()=>load('./glueful-orbit-v2.js?v=6',()=>load('./glueful-orbit-ui-v3.js?v=11',()=>load('./glueful-orbit-ui-v16.js?v=2',()=>load('./glueful-orbit-ui-v17.js?v=1',()=>load('./glueful-orbit-ai-bridge-v1.js?v=1',()=>load('./glueful-orbit-navigation-v1.js?v=4')))))));
   }
   if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',start,{once:true}); else start();
