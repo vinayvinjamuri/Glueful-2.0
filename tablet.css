@@ -40,3 +40,16 @@
 /* Navigation state controls visibility on tablet too. */
 #mobile-home:not(.active){display:none!important}
 #mobile-home.active{display:block!important}
+
+
+/* Tablet model catalogue tiles */
+#vehicles .vehicle-list{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:13px!important}
+#vehicles .model-card{display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;min-height:0!important;padding:10px!important;gap:9px!important;overflow:hidden}
+#vehicles .model-card-visual{height:118px;width:100%;display:grid;place-items:center;overflow:hidden;background:#f7f4ee;border-radius:5px}
+#vehicles .model-card-visual img{width:100%;height:100%;object-fit:contain}
+#vehicles .model-card-visual.image-unavailable{background:linear-gradient(145deg,#f0ece4,#faf8f3)}
+#vehicles .model-visual-placeholder{width:76%;height:42%;display:block;background:linear-gradient(145deg,#cfc8bc,#e4dfd5);clip-path:polygon(2% 69%,15% 52%,30% 48%,42% 15%,61% 20%,74% 48%,95% 60%,90% 78%,12% 82%);opacity:.7}
+#vehicles .model-card-copy{display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px}
+#vehicles .model-card-copy b{font-size:13px;line-height:1.25}
+#vehicles .model-card-copy small{font-size:9px;color:#918a80}
+#vehicles .model-card-index,#vehicles .model-card-arrow{display:none!important}
