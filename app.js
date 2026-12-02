@@ -326,6 +326,8 @@ async function initVehicleViewer(){
  const slug=state.vehicle.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
  const assetUrl="./models/"+slug+"/vehicle.glb";
  try{
+  const assetCheck=await fetch(assetUrl,{method:"HEAD",cache:"no-store"});
+  if(!assetCheck.ok)throw new Error("No full-bike GLB is published for "+state.vehicle);
   const T=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
   const {OrbitControls}=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js");
   const {GLTFLoader}=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/loaders/GLTFLoader.js");
