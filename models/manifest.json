@@ -1,8 +1,33 @@
 {
-  "schemaVersion": 1,
-  "format": "glb",
-  "repair": "air-filter",
-  "slugRule": "lowercase selected motorcycle name; replace non-alphanumeric runs with hyphens",
-  "assets": [],
-  "note": "No OEM CAD assets are bundled yet. Add a sourced, variant-specific GLB at models/<vehicle-slug>/air-filter.glb."
+  "schemaVersion": 2,
+  "scope": "India-market passenger cars",
+  "catalogue": "data/india-cars.json",
+  "assetFormat": "glb",
+  "assetPolicy": "Only exact-generation, rights-cleared assets may be marked available. No fallback to unrelated models.",
+  "model3dFields": [
+    "url",
+    "creator",
+    "sourceUrl",
+    "license",
+    "licenseUrl",
+    "variantMatch",
+    "modified"
+  ],
+  "imageFields": [
+    "url",
+    "sourceUrl",
+    "license",
+    "licenseUrl",
+    "variantMatch"
+  ],
+  "statusValues": [
+    "current",
+    "discontinued"
+  ],
+  "assetStatusValues": [
+    "pending",
+    "verified",
+    "unavailable"
+  ],
+  "note": "Catalogue identity is not a claim of 3D asset availability. Whole-vehicle visual models are not OEM engineering CAD."
 }
