@@ -1,23 +1,27 @@
-# Model-specific 3D assets
+# Glueful vehicle model library
 
-Glueful can load a model-specific air-filter assembly from a GLB file.
+## Scope and terminology
 
-## Required path
+The first catalogue phase covers India-market passenger cars, including current and discontinued models. Global-market expansion follows.
 
-For a selected motorcycle, the viewer requests:
+The first 3D phase is **whole-vehicle exterior visualization**, not OEM engineering CAD. A model's presence in the catalogue does not mean a matching 3D asset is available.
 
-`models/<vehicle-slug>/air-filter.glb`
+## Catalogue
 
-The slug is the selected motorcycle name lowercased, with non-alphanumeric runs replaced by hyphens. Example:
+- `data/india-cars.json` contains the India-market vehicle registry.
+- Each record identifies manufacturer, model, generation / facelift, approximate India-market year range, current/discontinued status, and separate image / 3D asset metadata.
+- Generation-specific records must not be merged merely because the marketing name is unchanged.
+- Variant and year coverage must be confirmed before repair guidance is attached.
 
-`Bajaj Pulsar NS200` → `models/bajaj-pulsar-ns200/air-filter.glb`
+## Asset policy
 
-## GLB authoring contract
+- Only use an image or GLB that matches the listed generation and is licensed or explicitly authorized for the intended public hosting.
+- Keep source URL, creator, exact license and license URL, and any modifications with each asset.
+- Do not scrape or hotlink manufacturer images without permission or a compatible license.
+- Do not substitute a different generation or generic model when an exact asset is unavailable.
+- Until a verified asset is added, show a clear pending state rather than presenting a placeholder as the actual car.
+- A GLB can be a visual exterior model; it is not OEM CAD, service geometry, or evidence of mechanical accuracy.
 
-- Export as glTF Binary (.glb), with the assembly aligned to a sensible local origin.
-- Use mesh names (or glTF extras `gluefulPartId`) for supported selectable components: `housing`, `filter`, `gasket`, `lid`, `screw-1` through `screw-4`.
-- For exploded animation, add glTF extras `gluefulExplodedPosition` as a three-number local-position array to each movable mesh. The assembled position is captured automatically on load.
-- Keep geometry, materials and dimensions faithful to the exact motorcycle model/year/variant. Record the source and variant in the asset's accompanying metadata before treating it as OEM-accurate.
-- Do not derive or guess torque values, fastener specifications, or fitment from the 3D mesh.
+## Asset paths
 
-If no GLB exists, Glueful deliberately falls back to its clearly labelled concept assembly. A fallback is not an OEM model.
+Use `models/cars/<vehicle-id>/vehicle.glb` for whole-vehicle models. The registry's `model3d.url` is the authoritative loader path; do not infer a path from the display name.
