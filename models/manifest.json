@@ -15,6 +15,7 @@
   ],
   "imageFields": [
     "url",
+    "creator",
     "sourceUrl",
     "license",
     "licenseUrl",
