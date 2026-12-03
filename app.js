@@ -577,7 +577,7 @@ async function create3d(){
   highlight(state.selected);explode(state.exploded);$("loading").style.display="none";
  }catch(err){console.warn("3D unavailable",err);$("loading").style.display="none";$("fallback").hidden=false;}
 }
-$("open-repairs").onclick=()=>go("repair-options");
+const openRepairsButton=$("open-repairs");if(openRepairsButton)openRepairsButton.onclick=()=>go("repair-options");
 const catalogueSource="https://ajayenterprisesindia.com/wp-content/uploads/2025/06/Pulsar_F250___N250.pdf";
 function initPartsCatalogue(){
  const isN250=state.brand==="Bajaj"&&state.vehicle.toLowerCase().includes("n250");
@@ -587,7 +587,7 @@ function initPartsCatalogue(){
  if(!isN250){$("catalogue-pdf").removeAttribute("src");$("catalogue-assembly-title").textContent="No verified catalogue for this model";$("catalogue-open-source").hidden=true;return;}
  $("catalogue-open-source").hidden=false;
 }
-$("open-2d-catalogue").onclick=()=>{initPartsCatalogue();go("parts-catalogue")};
+const openCatalogueButton=$("open-2d-catalogue");if(openCatalogueButton)openCatalogueButton.onclick=()=>{initPartsCatalogue();go("parts-catalogue")};
 document.querySelectorAll("#catalogue-assembly-list button").forEach(button=>button.onclick=()=>{
  const page=button.dataset.page,title=button.dataset.title;
  document.querySelectorAll("#catalogue-assembly-list button").forEach(x=>x.classList.toggle("active",x===button));
