@@ -446,19 +446,6 @@
       "brandDomain": "marutisuzuki.com"
     },
     {
-      "id": "maruti-suzuki-ritz-1st-generation-2009-2017",
-      "name": "Ritz",
-      "generation": "1st generation",
-      "years": "2009–2017",
-      "status": "discontinued",
-      "market": "India",
-      "image": null,
-      "model3d": null,
-      "sourceStatus": "needs-verification",
-      "brand": "Maruti Suzuki",
-      "brandDomain": "marutisuzuki.com"
-    },
-    {
       "id": "maruti-suzuki-kizashi-imported-1st-generation-2011-2014",
       "name": "Kizashi",
       "generation": "Imported 1st generation",
@@ -515,19 +502,6 @@
       "name": "Versa",
       "generation": "1st generation",
       "years": "2001–2010",
-      "status": "discontinued",
-      "market": "India",
-      "image": null,
-      "model3d": null,
-      "sourceStatus": "needs-verification",
-      "brand": "Maruti Suzuki",
-      "brandDomain": "marutisuzuki.com"
-    },
-    {
-      "id": "maruti-suzuki-esteem-1st-generation-1994-2007",
-      "name": "Esteem",
-      "generation": "1st generation",
-      "years": "1994–2007",
       "status": "discontinued",
       "market": "India",
       "image": null,
@@ -1841,19 +1815,6 @@
       "name": "CR-V",
       "generation": "2nd–5th generations (India)",
       "years": "2004–2020",
-      "status": "discontinued",
-      "market": "India",
-      "image": null,
-      "model3d": null,
-      "sourceStatus": "needs-verification",
-      "brand": "Honda",
-      "brandDomain": "honda2wheelersindia.com"
-    },
-    {
-      "id": "honda-br-v-1st-generation-2016-2020",
-      "name": "BR-V",
-      "generation": "1st generation",
-      "years": "2016–2020",
       "status": "discontinued",
       "market": "India",
       "image": null,
@@ -4630,58 +4591,6 @@
       "sourceStatus": "needs-verification",
       "brand": "Hindustan Motors",
       "brandDomain": "hindmotor.com"
-    },
-    {
-      "id": "fiat-palio-1st-generation-india-2001-2010",
-      "name": "Palio",
-      "generation": "1st generation (India)",
-      "years": "2001–2010",
-      "status": "discontinued",
-      "market": "India",
-      "image": null,
-      "model3d": null,
-      "sourceStatus": "needs-verification",
-      "brand": "Fiat",
-      "brandDomain": "fiat.com"
-    },
-    {
-      "id": "fiat-punto-grande-punto-evo-2009-2018",
-      "name": "Punto",
-      "generation": "Grande Punto / Evo",
-      "years": "2009–2018",
-      "status": "discontinued",
-      "market": "India",
-      "image": null,
-      "model3d": null,
-      "sourceStatus": "needs-verification",
-      "brand": "Fiat",
-      "brandDomain": "fiat.com"
-    },
-    {
-      "id": "fiat-linea-1st-generation-2009-2018",
-      "name": "Linea",
-      "generation": "1st generation",
-      "years": "2009–2018",
-      "status": "discontinued",
-      "market": "India",
-      "image": null,
-      "model3d": null,
-      "sourceStatus": "needs-verification",
-      "brand": "Fiat",
-      "brandDomain": "fiat.com"
-    },
-    {
-      "id": "daewoo-matiz-1st-generation-india-1999-2003",
-      "name": "Matiz",
-      "generation": "1st generation (India)",
-      "years": "1999–2003",
-      "status": "discontinued",
-      "market": "India",
-      "image": null,
-      "model3d": null,
-      "sourceStatus": "needs-verification",
-      "brand": "Daewoo",
-      "brandDomain": "daewoo.com"
     }
   ]
 }
