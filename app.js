@@ -437,7 +437,9 @@ async function initVehicleViewer(){
  host.innerHTML="";host.hidden=false;status.textContent="";status.hidden=true;
  search.value="";explodeButton.hidden=true;
  const slug=state.vehicle.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
- const assetUrl="./models/"+slug+"/vehicle.glb";
+ const selectedCar=state.vehicleType==="car"?state.brandModels.find(model=>model.id===state.selectedVehicleId):null;
+ const assetUrl=state.vehicleType==="car"?(selectedCar?.model3d?.url||null):"./models/"+slug+"/vehicle.glb";
+ if(!assetUrl){host.hidden=true;status.hidden=false;status.textContent="WHOLE-VEHICLE 3D MODEL NOT AVAILABLE YET";return;}
  try{
   const T=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");
   const {OrbitControls}=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/controls/OrbitControls.js");
@@ -492,7 +494,7 @@ async function initVehicleViewer(){
   const resize=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h);});resize.observe(host);
   vehicleViewerInstance={dispose(){cancelAnimationFrame(frame);resize.disconnect();renderer.dispose();controls.dispose();}};
  }catch(error){
-  host.hidden=true;status.hidden=false;status.textContent="3D CAD FILE NOT AVAILABLE FOR THIS MODEL";
+  host.hidden=true;status.hidden=false;status.textContent="WHOLE-VEHICLE 3D MODEL NOT AVAILABLE YET";
   console.info("No licensed model-specific CAD asset found:",assetUrl,error);
  }
 }
